@@ -610,6 +610,128 @@
   .mini .tag-interno { left: 36px; top: 8px; font-size: 10px; padding: 1px 6px; }
   .mini .tag-visto { top: auto; right: auto; left: 6px; bottom: 6px; font-size: 10px; padding: 1px 6px; }
   .mini.atual .passo-num { background: var(--verde); color: #fff; }
+  /* Página inicial: menu que gira, carrossel 3D de cards verticais e piso */
+  .bv-crm { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 7px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.12); color: #fff; font: 600 13px Poppins, sans-serif; text-decoration: none; }
+  .bv-crm:hover, .bv-crm:focus-visible { background: var(--verde); }
+
+  .menu-ini { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; padding: 6px; margin: 0 auto; width: fit-content; max-width: 100%;
+    background: #fff; border: 1px solid #D9E2EC; border-radius: 999px; box-shadow: 0 4px 14px rgba(11,45,78,.08); }
+  .menu-ini button { border: 0; background: transparent; color: var(--navy); font: 600 14px Poppins, sans-serif; padding: 9px 18px; border-radius: 999px; cursor: pointer; }
+  .menu-ini button:hover { background: #EEF3F8; }
+  .menu-ini button[aria-selected="true"] { background: var(--navy); color: #fff; }
+  .menu-ini button:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+
+  .giro-palco { perspective: 1600px; }
+  .giro { transform-style: preserve-3d; transform-origin: 50% 50%; }
+  .giro.gira-sai { animation: giraSai .32s ease-in forwards; }
+  .giro.gira-entra { animation: giraEntra .42s cubic-bezier(.2,.8,.3,1) both; }
+  @keyframes giraSai { to { transform: rotateY(90deg) scale(.92); opacity: 0; } }
+  @keyframes giraEntra { from { transform: rotateY(-90deg) scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  /* Carrossel */
+  .cf { position: relative; height: 560px; margin-top: 6px; perspective: 1400px; }
+  .cf-trilho { position: absolute; inset: 0 0 60px; transform-style: preserve-3d; }
+  .cv-pe { position: absolute; left: 50%; top: 18px; width: 300px; margin-left: -150px; z-index: 1;
+    transition: transform .55s cubic-bezier(.2,.8,.3,1), opacity .4s ease, filter .4s ease;
+    filter: drop-shadow(0 22px 22px rgba(6,25,44,.38));
+    -webkit-box-reflect: below 6px linear-gradient(transparent 72%, rgba(255,255,255,.22)); }
+  .cv-pe.p-centro { transform: translateX(0) translateZ(80px) scale(1.06); z-index: 3; filter: drop-shadow(0 34px 30px rgba(6,25,44,.45)); }
+  .cv-pe.p-esq { transform: translateX(-320px) translateZ(-60px) rotateY(24deg) scale(.86); opacity: .9; }
+  .cv-pe.p-dir { transform: translateX(320px) translateZ(-60px) rotateY(-24deg) scale(.86); opacity: .9; }
+  .cv-pe.p-esq .cv, .cv-pe.p-dir .cv { cursor: pointer; filter: saturate(.85) brightness(.9); }
+
+  .cv { --c1: #0B6B3A; --c2: #19C267; --fio: rgba(169,227,75,.8);
+    position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+    height: 460px; padding: 26px 22px 22px; color: #fff; text-decoration: none;
+    background: radial-gradient(circle at 50% 28%, rgba(255,255,255,.2), transparent 55%), linear-gradient(160deg, var(--c2), var(--c1));
+    clip-path: polygon(14% 0, 86% 0, 100% 7%, 100% 92%, 92% 100%, 8% 100%, 0 92%, 0 7%); }
+  .cv::before { content: ""; position: absolute; inset: 8px; pointer-events: none; border: 1.5px solid var(--fio);
+    clip-path: polygon(14% 0, 86% 0, 100% 7%, 100% 92%, 92% 100%, 8% 100%, 0 92%, 0 7%); }
+  .cv::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.16) 48%, transparent 60%); }
+  .cv:focus-visible { outline: none; }
+  .cv-pe.p-centro:focus-within { filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px var(--lima)) drop-shadow(0 34px 30px rgba(6,25,44,.45)); }
+  .cv-egv { --c1: #0B2D4E; --c2: #2F80ED; }
+  .cv-gn { --c1: #06192C; --c2: #11487D; --fio: rgba(169,227,75,.95); }
+  .cv-topo { align-self: stretch; display: flex; justify-content: space-between; align-items: flex-start; padding: 0 6px; }
+  .cv-num { font: 800 30px/1 Poppins, sans-serif; color: var(--lima); }
+  .cv-tag { font: 700 11px Poppins, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff; opacity: .85; padding-top: 6px; }
+  .cv-arte { width: 112px; height: 112px; margin: 8px 0 14px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 2px rgba(255,255,255,.25); color: #fff; }
+  .cv-arte svg { width: 56px; height: 56px; }
+  .cv-titulo { font: 800 24px/1.15 Poppins, sans-serif; margin: 0 0 8px; }
+  .cv-desc { font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.88); max-width: 26ch; }
+  .cv-rodape { align-self: stretch; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.22); display: grid; gap: 6px; text-align: left; }
+  .cv-qtd { font: 700 12px Poppins, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--lima); }
+  .cv-lista { font-size: 12.5px; color: rgba(255,255,255,.85); }
+  .cv .t-prog { margin: 0; }
+  .cv .t-prog small { color: rgba(255,255,255,.85); }
+  .cv-acao { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 999px;
+    background: #fff; color: var(--navy); font: 700 14px Poppins, sans-serif; }
+  .cv-gn .cv-acao { background: var(--lima); color: #06192C; }
+
+  /* Setas nas duas pontas do card do meio */
+  .cf-seta { position: absolute; top: 230px; z-index: 5; width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
+    background: #fff; color: var(--navy); font: 700 30px/1 Poppins, sans-serif; display: grid; place-items: center; padding-bottom: 4px;
+    box-shadow: 0 8px 20px rgba(11,45,78,.28); transition: transform .15s ease, background .15s ease; }
+  .cf-ant { left: calc(50% - 190px); }
+  .cf-prox { right: calc(50% - 190px); }
+  .cf-seta:hover { background: var(--verde); color: #fff; transform: scale(1.08); }
+  .cf-seta:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
+
+  /* Piso: plano em perspectiva com brilho e linhas, embaixo dos cards */
+  .piso { position: absolute; left: 50%; bottom: -10px; width: min(1100px, 100%); height: 200px; transform: translateX(-50%) perspective(600px) rotateX(62deg);
+    transform-origin: 50% 100%; z-index: 0; border-radius: 50%;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(25,194,103,.35), transparent 60%),
+      repeating-linear-gradient(90deg, rgba(11,45,78,.10) 0 2px, transparent 2px 70px),
+      repeating-linear-gradient(0deg, rgba(11,45,78,.10) 0 2px, transparent 2px 46px),
+      radial-gradient(ellipse at 50% 50%, #DCE6F0 0%, #EEF3F8 55%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 45%, transparent 72%); mask-image: radial-gradient(ellipse at 50% 50%, #000 45%, transparent 72%); }
+  .cf-pontos { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+  .cf-pontos i { width: 8px; height: 8px; border-radius: 999px; background: #C4D1DE; transition: width .3s ease, background .3s ease; }
+  .cf-pontos i.on { width: 26px; background: var(--verde); }
+
+  /* Painéis Quem somos / CRM */
+  .painel-ini { max-width: 980px; margin: 8px auto 0; padding: 34px 36px; border-radius: 24px; background: #fff; border: 1px solid #D9E2EC;
+    box-shadow: 0 18px 40px rgba(11,45,78,.12); }
+  .pi-tag { font: 700 12px Poppins, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #0F8A47; }
+  .painel-ini h2 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; margin: 6px 0 10px; color: var(--navy); }
+  .pi-lead { font-size: 17px; line-height: 1.55; color: #33475B; margin: 0 0 22px; max-width: 70ch; }
+  .pi-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+  .pi-item { padding: 18px; border-radius: 16px; background: #F3F7FB; display: grid; gap: 6px; }
+  .pi-item strong { font: 700 16px Poppins, sans-serif; color: var(--navy); }
+  .pi-item span { font-size: 14px; line-height: 1.5; color: #44576A; }
+  .pi-passos { list-style: none; counter-reset: pp; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .pi-passos li { counter-increment: pp; position: relative; padding: 52px 16px 16px; border-radius: 16px; background: #F3F7FB; display: grid; gap: 6px; }
+  .pi-passos li::before { content: counter(pp); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--verde); color: #fff; display: grid; place-items: center; font: 700 14px Poppins, sans-serif; }
+  .pi-passos strong { font: 700 15px Poppins, sans-serif; color: var(--navy); }
+  .pi-passos span { font-size: 14px; line-height: 1.5; color: #44576A; }
+  .pi-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pi-btn, .pi-volta { display: inline-flex; align-items: center; gap: 6px; padding: 11px 20px; border-radius: 999px; font: 700 14px Poppins, sans-serif; text-decoration: none; cursor: pointer; }
+  .pi-btn { background: var(--verde); color: #fff; border: 0; }
+  .pi-volta { background: var(--navy); color: #fff; border: 0; }
+
+  @media (max-width: 860px) {
+    .cf { height: 540px; }
+    .cv-pe { width: 280px; margin-left: -140px; }
+    .cv-pe.p-esq { transform: translateX(-150px) translateZ(-120px) rotateY(30deg) scale(.78); opacity: .45; }
+    .cv-pe.p-dir { transform: translateX(150px) translateZ(-120px) rotateY(-30deg) scale(.78); opacity: .45; }
+    .cv-pe.p-centro { transform: translateZ(40px) scale(1); }
+    .cf-ant { left: 2px; } .cf-prox { right: 2px; }
+    .cf-seta { width: 44px; height: 44px; font-size: 26px; top: 220px; }
+    .pi-grade, .pi-passos { grid-template-columns: 1fr 1fr; }
+    .painel-ini { padding: 24px 20px; }
+  }
+  @media (max-width: 520px) {
+    .menu-ini { border-radius: 18px; }
+    .menu-ini button { padding: 8px 12px; font-size: 13px; }
+    .pi-grade, .pi-passos { grid-template-columns: 1fr; }
+    .cv-pe { width: 270px; margin-left: -135px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cv-pe { transition: none; } }
 </style>
 </head>
 <body>
@@ -869,6 +991,18 @@
   function topo() { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
 
   // Início: faixa de boas-vindas com o Iago, atalhos (GN e CRM) e trilhas com progresso
+  // Cards verticais da página inicial, nesta ordem
+  var CARDS_INICIO = [
+    { id: 'lojas', href: '#lojas', cat: 'lojas', tag: 'Tudo em 1', titulo: 'Lojas e Concessionárias',
+      desc: 'Suba a base de clientes, filtre os pré-aprovados e atenda pelo CRM.',
+      icone: '<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13.5V20h14v-6.5M10 20v-4h4v4"/>' },
+    { id: 'egv', href: '#egv', cat: 'egv', tag: 'EGV Auto Service', titulo: 'Área do Corretor',
+      desc: 'Primeiro acesso ao CRM, base de clientes e pré-aprovação, passo a passo.',
+      icone: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>' },
+    { id: 'gn', href: '#area-gn', cat: '', tag: 'EGV Auto Service', titulo: 'Área do GP, GN e Corban',
+      desc: 'Cadastre corretoras no EGV e acompanhe quem já pagou.',
+      icone: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/>' }
+  ];
   function progressoTrilha(lista) {
     var n = lista.length, v = lista.filter(function (x) { return visto(x.id); }).length;
     var txt = !n ? '' : v === n ? 'Trilha concluída' : v ? v + ' de ' + n + ' assistidos' : 'Nenhum assistido ainda';
@@ -876,45 +1010,143 @@
       '" aria-valuenow="' + v + '" aria-label="Progresso da trilha"><i style="width:' + (n ? Math.round(v / n * 100) : 0) + '%"></i></span>' +
       '<small>' + txt + '</small></span>';
   }
+  // Página inicial: menu (Área inicial / Quem somos / CRM) que gira no lugar, sem trocar de página,
+  // e carrossel de cards com o do meio em destaque.
+  var INICIO = { aba: 'inicio', sel: 1 };
+  var ABAS_INICIO = [['inicio', 'Área inicial'], ['quem', 'Quem somos'], ['crm', 'O que é o CRM com pré-aprovação']];
+
+  function cardsInicio() { return CARDS_INICIO.filter(function (c) { return c.id !== 'gn' || AREA_GN; }); }
+
+  function htmlCard(c, i) {
+    var lista = c.cat ? daTrilha(c.cat) : [];
+    var acao = c.id === 'gn' ? (USUARIO.gn ? 'Abrir a minha área' : 'Entrar com o e-mail da LP') : 'Ver os vídeos';
+    return '<div class="cv-pe" data-i="' + i + '"><a class="cv cv-' + c.id + '" href="' + c.href + '">' +
+      '<span class="cv-topo"><span class="cv-num">0' + (i + 1) + '</span><span class="cv-tag">' + esc(c.tag) + '</span></span>' +
+      '<span class="cv-arte" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + c.icone + '</svg></span>' +
+      '<strong class="cv-titulo">' + esc(c.titulo) + '</strong>' +
+      '<span class="cv-desc">' + esc(c.desc) + '</span>' +
+      '<span class="cv-rodape">' +
+        (c.cat ? '<span class="cv-qtd">' + lista.length + (lista.length === 1 ? ' material' : ' materiais') + '</span>' + progressoTrilha(lista)
+               : '<span class="cv-qtd">Só para GP, GN e Corban</span><span class="cv-lista">Cadastro de corretoras · Quem já pagou · Vídeos de apoio</span>') +
+      '</span>' +
+      '<span class="cv-acao">' + acao + ' <span aria-hidden="true">&rarr;</span></span>' +
+    '</a></div>';
+  }
+
+  function conteudoInicio(aba) {
+    if (aba === 'quem') {
+      return '<div class="painel-ini">' +
+        '<span class="pi-tag">Quem somos</span>' +
+        '<h2>Usadosbr: tecnologia para vender veículos com crédito, sem complicação</h2>' +
+        '<p class="pi-lead">A Usadosbr conecta lojas, concessionárias, corretoras e parceiros financeiros com ferramentas simples para encontrar quem pode comprar e fechar mais negócios.</p>' +
+        '<div class="pi-grade">' +
+          '<div class="pi-item"><strong>Tudo em 1</strong><span>O CRM da Usadosbr: base de clientes, pré-aprovação, atendimento e dashboard no mesmo lugar.</span></div>' +
+          '<div class="pi-item"><strong>EGV Auto Service</strong><span>Crédito com Garantia de Veículo para corretoras, com cadastro pela LP de vendas e acesso ao CRM.</span></div>' +
+          '<div class="pi-item"><strong>Materiais</strong><span>Vídeos curtos e passo a passo para cada etapa, para você usar tudo sozinho, quando quiser.</span></div>' +
+        '</div>' +
+        '<button type="button" class="pi-volta" data-aba="inicio">Escolher a minha área <span aria-hidden="true">&rarr;</span></button>' +
+      '</div>';
+    }
+    if (aba === 'crm') {
+      return '<div class="painel-ini">' +
+        '<span class="pi-tag">Auto service</span>' +
+        '<h2>CRM com pré-aprovação: você sobe a base e já sabe quem pode comprar</h2>' +
+        '<p class="pi-lead">Sem esperar ninguém e sem planilha manual. Você faz sozinho, no seu tempo, e o CRM mostra quem está pré-aprovado.</p>' +
+        '<ol class="pi-passos">' +
+          '<li><strong>Suba a sua base</strong><span>Use a planilha modelo, um e-mail diferente para cada cliente.</span></li>' +
+          '<li><strong>O CRM analisa</strong><span>Você recebe por e-mail o resumo da análise.</span></li>' +
+          '<li><strong>Filtre os pré-aprovados</strong><span>Comece pelos clientes com mais chance de fechar.</span></li>' +
+          '<li><strong>Atenda e acompanhe</strong><span>WhatsApp, tarefas, agenda e dashboard no mesmo lugar.</span></li>' +
+        '</ol>' +
+        '<div class="pi-acoes">' +
+          '<a class="pi-btn" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Abrir o CRM <span aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a>' +
+          '<button type="button" class="pi-volta" data-aba="inicio">Ver o passo a passo em vídeo <span aria-hidden="true">&rarr;</span></button>' +
+        '</div>' +
+      '</div>';
+    }
+    var cards = cardsInicio();
+    return '<div class="cf" role="group" aria-roledescription="carrossel" aria-label="Escolha a sua área">' +
+      '<button type="button" class="cf-seta cf-ant" aria-label="Card anterior"><span aria-hidden="true">&lsaquo;</span></button>' +
+      '<div class="cf-trilho">' + cards.map(htmlCard).join('') + '</div>' +
+      '<button type="button" class="cf-seta cf-prox" aria-label="Próximo card"><span aria-hidden="true">&rsaquo;</span></button>' +
+      '<div class="piso" aria-hidden="true"></div>' +
+    '</div>' +
+    '<div class="cf-pontos" aria-hidden="true">' + cards.map(function (c, i) { return '<i data-i="' + i + '"></i>'; }).join('') + '</div>';
+  }
+
+  // Posição de cada card em volta do selecionado (-1 esquerda, 0 centro, 1 direita)
+  function posicionarCards() {
+    var pes = app.querySelectorAll('.cv-pe'), n = pes.length;
+    if (!n) return;
+    INICIO.sel = Math.max(0, Math.min(INICIO.sel, n - 1));
+    pes.forEach(function (pe, i) {
+      var d = i - INICIO.sel;
+      if (n >= 3) { if (d > n / 2) d -= n; if (d < -n / 2) d += n; }
+      pe.className = 'cv-pe ' + (d === 0 ? 'p-centro' : d < 0 ? 'p-esq' : 'p-dir');
+      var link = pe.querySelector('.cv');
+      link.setAttribute('tabindex', d === 0 ? '0' : '-1');
+      link.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+    });
+    app.querySelectorAll('.cf-pontos i').forEach(function (p, i) { p.classList.toggle('on', i === INICIO.sel); });
+  }
+  function moverCard(passo) {
+    var n = app.querySelectorAll('.cv-pe').length;
+    if (!n) return;
+    INICIO.sel = (INICIO.sel + passo + n) % n;
+    posicionarCards();
+  }
+
+  function trocarAba(aba) {
+    if (aba === INICIO.aba) return;
+    INICIO.aba = aba;
+    app.querySelectorAll('.menu-ini button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.aba === aba)); });
+    var giro = document.getElementById('giro');
+    var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calmo) { giro.innerHTML = conteudoInicio(aba); posicionarCards(); return; }
+    giro.classList.remove('gira-entra');
+    giro.classList.add('gira-sai');
+    setTimeout(function () {
+      giro.innerHTML = conteudoInicio(aba);
+      posicionarCards();
+      giro.classList.remove('gira-sai');
+      void giro.offsetWidth;
+      giro.classList.add('gira-entra');
+    }, 320);
+  }
+
+  app.addEventListener('click', function (e) {
+    var aba = e.target.closest('[data-aba]');
+    if (aba && app.querySelector('.inicio2')) { e.preventDefault(); trocarAba(aba.dataset.aba); return; }
+    if (e.target.closest('.cf-ant')) { moverCard(-1); return; }
+    if (e.target.closest('.cf-prox')) { moverCard(1); return; }
+    // Clicou num card do lado: ele vem para o centro (só o do centro abre a área)
+    var pe = e.target.closest('.cv-pe');
+    if (pe && !pe.classList.contains('p-centro')) { e.preventDefault(); INICIO.sel = Number(pe.dataset.i); posicionarCards(); }
+  });
+  app.addEventListener('keydown', function (e) {
+    if (!app.querySelector('.cf') || !e.target.closest('.cf')) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); moverCard(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); moverCard(1); }
+  });
+
   function renderInicio() {
     document.title = 'Materiais Usadosbr';
     document.body.classList.add('pg-inicio');
     var nome = String(USUARIO.nome || '').trim().split(/\s+/)[0];
     app.innerHTML =
       '<section class="inicio2">' +
+        '<nav class="menu-ini" role="tablist" aria-label="Página inicial">' +
+          ABAS_INICIO.map(function (a) {
+            return '<button type="button" role="tab" data-aba="' + a[0] + '" aria-selected="' + (INICIO.aba === a[0]) + '">' + a[1] + '</button>';
+          }).join('') + '</nav>' +
         '<div class="boas-vindas"><div class="bv-texto">' +
           '<h1>' + (nome ? 'Olá, ' + esc(nome) + '!' : 'Olá!') + '</h1>' +
-          '<p>Escolha uma trilha ou continue de onde parou.</p></div>' +
+          '<p>Escolha a sua área para ver os vídeos e materiais.</p>' +
+          '<a class="bv-crm" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Abrir o CRM Tudo em 1 <span aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a></div>' +
           '<img src="assets/iago.png" alt="Iago, mascote da Usadosbr"></div>' +
-        '<div class="atalhos">' +
-          (AREA_GN ? '<a class="atalho a-gn" href="#area-gn">' +
-            '<span class="crm-icone" aria-hidden="true">' +
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg>' +
-            '</span>' +
-            '<span class="at-texto"><small>EGV Auto Service</small><strong>Sou GN ou Corban</strong><span>Cadastre corretoras e acompanhe quem já pagou</span></span>' +
-            '<span class="at-acao">' + (USUARIO.gn ? 'Abrir a minha área' : 'Entrar') + ' <span aria-hidden="true">&rarr;</span></span>' +
-          '</a>' : '') +
-          '<a class="atalho a-crm" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">' +
-            '<span class="crm-icone" aria-hidden="true">' +
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14l3-3 3 2 4-4M8 21h8"/></svg>' +
-            '</span>' +
-            '<span class="at-texto"><small>Tudo em 1</small><strong>CRM Tudo em 1</strong><span>Um só acesso para EGV, lojas e concessionárias</span></span>' +
-            '<span class="at-acao">Abrir o CRM <span aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></span>' +
-          '</a>' +
-        '</div>' +
-        '<h2 class="divisor-trilha">Escolha a sua trilha</h2>' +
-        '<div class="trilhas">' + TRILHAS.map(function (t) {
-          var lista = daTrilha(t.cat), n = lista.length;
-          var ni = lista.filter(function (v) { return v.interno; }).length;
-          return '<a class="trilha t-' + t.cat + '" href="#' + t.cat + '">' +
-            '<span class="t-seta" aria-hidden="true">&rarr;</span>' +
-            '<span class="t-marca">Tudo em 1</span>' +
-            '<strong>' + esc(t.nome) + '</strong>' +
-            '<span class="t-qtd">' + n + (n === 1 ? ' vídeo' : ' vídeos') +
-              (ni ? ' · ' + ni + (ni === 1 ? ' interno' : ' internos') : '') + '</span>' +
-            progressoTrilha(lista) + '</a>';
-        }).join('') + '</div>' +
+        '<div class="giro-palco"><div class="giro" id="giro" role="tabpanel">' + conteudoInicio(INICIO.aba) + '</div></div>' +
       '</section>';
+    posicionarCards();
     topo();
   }
 
