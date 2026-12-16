@@ -472,7 +472,7 @@
   .aviso-copia { font-size: 13px; color: var(--muted); margin-left: 8px; }
 
   /* Usuário no topo */
-  .usuario { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #B9CCE0; }
+  .usuario { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #B9CCE0; margin-left: auto; }
   .usuario span { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .btn-sair {
     border: 1px solid #2B4D70; background: transparent; color: #fff; border-radius: 999px;
@@ -615,12 +615,24 @@
     background: rgba(255,255,255,.12); color: #fff; font: 600 13px Poppins, sans-serif; text-decoration: none; }
   .bv-crm:hover, .bv-crm:focus-visible { background: var(--verde); }
 
-  .menu-ini { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; padding: 6px; margin: 0 auto; width: fit-content; max-width: 100%;
-    background: #fff; border: 1px solid #D9E2EC; border-radius: 999px; box-shadow: 0 4px 14px rgba(11,45,78,.08); }
-  .menu-ini button { border: 0; background: transparent; color: var(--navy); font: 600 14px Poppins, sans-serif; padding: 9px 18px; border-radius: 999px; cursor: pointer; }
-  .menu-ini button:hover { background: #EEF3F8; }
-  .menu-ini button[aria-selected="true"] { background: var(--navy); color: #fff; }
-  .menu-ini button:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+  /* Menu dentro da faixa do Olá: abas com borda (a ativa em verde) e Acessar CRM */
+  .boas-vindas .bv-texto { flex: 1; min-width: 0; }
+  .menu-ini { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+  .menu-abas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .menu-ini button, .menu-crm { font: 600 14px Poppins, sans-serif; padding: 9px 18px; border-radius: 999px; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px; }
+  .menu-ini button { border: 1.5px solid rgba(255,255,255,.45); background: rgba(255,255,255,.06); color: #fff; }
+  .menu-ini button:hover { border-color: var(--verde); background: rgba(25,194,103,.18); }
+  .menu-ini button[aria-selected="true"] { background: var(--verde); border-color: var(--verde); color: #fff; }
+  .menu-crm { border: 1.5px solid var(--lima); background: var(--lima); color: #06192C; font-weight: 700; }
+  .menu-crm:hover { filter: brightness(1.06); }
+  .menu-ini button:focus-visible, .menu-crm:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .menu-ini button, .menu-crm { white-space: nowrap; }
+  @media (max-width: 760px) {
+    .boas-vindas img { position: absolute; right: 12px; bottom: 0; width: 70px; }
+    .boas-vindas h1, .boas-vindas p { padding-right: 76px; }
+    .menu-ini button, .menu-crm { padding: 8px 12px; font-size: 13px; }
+  }
 
   .giro-palco { perspective: 1600px; }
   .giro { transform-style: preserve-3d; transform-origin: 50% 50%; }
@@ -686,8 +698,6 @@
     transform-origin: 50% 100%; z-index: 0; border-radius: 50%;
     background:
       radial-gradient(ellipse at 50% 40%, rgba(25,194,103,.35), transparent 60%),
-      repeating-linear-gradient(90deg, rgba(11,45,78,.10) 0 2px, transparent 2px 70px),
-      repeating-linear-gradient(0deg, rgba(11,45,78,.10) 0 2px, transparent 2px 46px),
       radial-gradient(ellipse at 50% 50%, #DCE6F0 0%, #EEF3F8 55%, transparent 72%);
     -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 45%, transparent 72%); mask-image: radial-gradient(ellipse at 50% 50%, #000 45%, transparent 72%); }
   .cf-pontos { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
@@ -776,7 +786,6 @@
 <header class="topo">
   <a class="marca" href="#" aria-label="Materiais Usadosbr, início">
     <img src="assets/logo-usadosbr-negativo.svg" alt="Usadosbr" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'marca-texto',innerHTML:'usados<span>br</span>'}))">
-    <span class="marca-sub">Materiais</span>
   </a>
   <form class="busca" role="search" onsubmit="event.preventDefault()">
     <label for="q" class="sr-only">Buscar vídeos</label>
@@ -1136,14 +1145,15 @@
     var nome = String(USUARIO.nome || '').trim().split(/\s+/)[0];
     app.innerHTML =
       '<section class="inicio2">' +
-        '<nav class="menu-ini" role="tablist" aria-label="Página inicial">' +
-          ABAS_INICIO.map(function (a) {
-            return '<button type="button" role="tab" data-aba="' + a[0] + '" aria-selected="' + (INICIO.aba === a[0]) + '">' + a[1] + '</button>';
-          }).join('') + '</nav>' +
         '<div class="boas-vindas"><div class="bv-texto">' +
           '<h1>' + (nome ? 'Olá, ' + esc(nome) + '!' : 'Olá!') + '</h1>' +
           '<p>Escolha a sua área para ver os vídeos e materiais.</p>' +
-          '<a class="bv-crm" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Abrir o CRM Tudo em 1 <span aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a></div>' +
+          '<nav class="menu-ini" aria-label="Página inicial"><div role="tablist" class="menu-abas">' +
+            ABAS_INICIO.map(function (a) {
+              return '<button type="button" role="tab" data-aba="' + a[0] + '" aria-selected="' + (INICIO.aba === a[0]) + '">' + a[1] + '</button>';
+            }).join('') + '</div>' +
+            '<a class="menu-crm" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Acessar CRM <span aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a>' +
+          '</nav></div>' +
           '<img src="assets/iago.png" alt="Iago, mascote da Usadosbr"></div>' +
         '<div class="giro-palco"><div class="giro" id="giro" role="tabpanel">' + conteudoInicio(INICIO.aba) + '</div></div>' +
       '</section>';
