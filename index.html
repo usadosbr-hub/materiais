@@ -63,7 +63,8 @@
     display: flex; align-items: center; gap: 12px; padding: 10px 16px; flex-wrap: wrap;
   }
   .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; flex-shrink: 0; }
-  .marca img { height: 30px; width: auto; display: block; }
+  .marca img { height: 28px; width: auto; display: block; }
+  @media (max-width: 599px) { .marca img { height: 22px; } }
   .marca-texto { font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
   .marca-texto span { color: var(--lima); }
   .marca-sub { font-size: 13px; color: #B9CCE0; border-left: 1px solid #2B4D70; padding-left: 10px; }
@@ -589,7 +590,7 @@
 <section class="login" id="tela-login" hidden>
   <div class="login-caixa">
     <div class="marca">
-      <img src="assets/logo-usadosbr.png" alt="Usadosbr" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'marca-texto',innerHTML:'usados<span>br</span>'}))">
+      <img src="assets/logo-usadosbr-negativo.svg" alt="Usadosbr" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'marca-texto',innerHTML:'usados<span>br</span>'}))">
       <span class="marca-sub">Materiais</span>
     </div>
     <h1 id="login-titulo">Entre para ver os vídeos</h1>
@@ -625,7 +626,7 @@
 <div id="tela-app" hidden>
 <header class="topo">
   <a class="marca" href="#" aria-label="Materiais Usadosbr, início">
-    <img src="assets/logo-usadosbr.png" alt="Usadosbr" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'marca-texto',innerHTML:'usados<span>br</span>'}))">
+    <img src="assets/logo-usadosbr-negativo.svg" alt="Usadosbr" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'marca-texto',innerHTML:'usados<span>br</span>'}))">
     <span class="marca-sub">Materiais</span>
   </a>
   <form class="busca" role="search" onsubmit="event.preventDefault()">
