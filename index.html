@@ -788,6 +788,24 @@
   /* Rodapé sempre à vista, em qualquer tamanho de tela */
   .rodape { position: sticky; bottom: 0; z-index: 20; margin-top: 24px; padding: 12px 16px; }
   .rodape img { height: 18px; }
+  .app-oficial { margin-top: 18px; padding: 16px; border-radius: 14px; background: linear-gradient(135deg, #0B2D4E, #12477A); color: #fff; }
+  .app-oficial h3 { margin: 0 0 4px; font: 700 16px Poppins, sans-serif; }
+  .app-oficial p { margin: 0 0 12px; font-size: 14px; color: #C9D8E8; }
+  .app-lojas { display: flex; gap: 10px; flex-wrap: wrap; }
+  .app-loja { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 10px; background: #000; color: #fff;
+    text-decoration: none; border: 1.5px solid #3C4A5A; font: 700 16px Poppins, sans-serif; line-height: 1.1; }
+  .app-loja small { display: block; font: 500 10px "Nunito Sans", sans-serif; letter-spacing: .02em; }
+  .app-loja.sua { border-color: var(--lima); box-shadow: 0 0 0 2px rgba(169,227,75,.35); }
+  .app-loja:focus-visible { outline: 3px solid var(--lima); outline-offset: 2px; }
+  .app-sub { margin: 20px 0 0; font: 700 16px Poppins, sans-serif; color: var(--navy); }
+  .app-of-cab { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .app-of-cab img { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+  .app-of-cab h3 { margin: 0; }
+  .app-telas { display: grid; grid-template-columns: repeat(3, minmax(0, 150px)); gap: 12px; margin-top: 14px; }
+  .app-topo > svg { flex: none; }
+  .app-telas figure { margin: 0; }
+  .app-telas img { width: 100%; height: auto; display: block; border-radius: 10px; }
+  @media (max-width: 599px) { .app-telas { gap: 6px; } .app-telas img { border-radius: 6px; } }
 </style>
 </head>
 <body>
@@ -1274,8 +1292,25 @@
       '<div class="app-caixa">' +
         '<button type="button" class="app-fechar" aria-label="Fechar">&times;</button>' +
         '<div class="app-topo">' + '<svg viewBox="0 0 40 40" width="48" height="48" aria-hidden="true">' + iconeU(0, 0, 1).replace(/^<g transform="translate\(0 0\) scale\(1\)">/, '<g>') + '</svg>' +
-          '<div><h2 id="dlg-app-tit">Instale os Materiais no seu celular</h2>' +
-          '<p>Ele fica na tela inicial com o ícone da Usadosbr e abre em tela cheia, como um aplicativo, sem a barra do navegador.</p></div></div>' +
+          '<div><h2 id="dlg-app-tit">Usadosbr no seu celular</h2>' +
+          '<p>Baixe o app oficial do CRM e deixe os Materiais na tela inicial, com o ícone da Usadosbr, abrindo em tela cheia como um aplicativo.</p></div></div>' +
+        '<section class="app-oficial" aria-labelledby="app-of-tit">' +
+          '<div class="app-of-cab"><img src="assets/app-crm/icone.png" alt="" width="56" height="56"><h3 id="app-of-tit">App oficial do CRM Tudo em 1</h3></div>' +
+          '<p>Para atender os seus clientes pelo celular, baixe o app do CRM na loja do seu aparelho e entre com o mesmo e-mail e senha do CRM.</p>' +
+          '<div class="app-lojas">' +
+            '<a class="app-loja" data-loja="android" href="https://play.google.com/store/apps/details?id=com.usadosbr.crmapp&amp;hl=pt_BR" target="_blank" rel="noopener">' +
+              '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 3l10.5 9L4 21z" fill="#19C267"/><path d="M4 3l13.5 6.2-3 2.8z" fill="#2F80ED"/><path d="M4 21l13.5-6.2-3-2.8z" fill="#FFB020"/><path d="M17.5 9.2L21 11a1.1 1.1 0 0 1 0 2l-3.5 1.8-3-2.8z" fill="#E5484D"/></svg>' +
+              '<span><small>Disponível no</small>Google Play</span><span class="sr-only"> (abre em nova aba)</span></a>' +
+            '<a class="app-loja" data-loja="iphone" href="https://apps.apple.com/us/app/crm-tudoem1/id1668674518" target="_blank" rel="noopener">' +
+              '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="#fff"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>' +
+              '<span><small>Baixar na</small>App Store</span><span class="sr-only"> (abre em nova aba)</span></a>' +
+          '</div>' +
+          '<div class="app-telas">' +
+            '<figure><img src="assets/app-crm/kanban.jpg" alt="Tela do app: painel Kanban para gerenciar os leads" loading="lazy"></figure>' +
+            '<figure><img src="assets/app-crm/dashboard.jpg" alt="Tela do app: rotina comercial, da prospecção ao fechamento" loading="lazy"></figure>' +
+            '<figure><img src="assets/app-crm/agenda.jpg" alt="Tela do app: compromissos com clientes na agenda" loading="lazy"></figure>' +
+          '</div></section>' +
+        '<h3 class="app-sub">Materiais na tela inicial</h3>' +
         (instalarPrompt ? '<button type="button" class="app-instalar">Instalar agora</button>' : '') +
         '<div class="app-abas" role="tablist">' +
           '<button type="button" role="tab" data-so="android">Android (Chrome)</button>' +
@@ -1291,6 +1326,7 @@
     var d = document.getElementById('dlg-app');
     d.querySelectorAll('[data-so]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-so') === so)); });
     d.querySelectorAll('[data-painel]').forEach(function (p) { p.hidden = p.getAttribute('data-painel') !== so; });
+    d.querySelectorAll('[data-loja]').forEach(function (a) { a.classList.toggle('sua', a.getAttribute('data-loja') === so); });
   }
   document.addEventListener('click', function (e) { if (e.target.closest('.menu-app')) abrirInstalarApp(); });
 
@@ -1308,7 +1344,7 @@
               return '<button type="button" role="tab" data-aba="' + a[0] + '" aria-selected="' + (INICIO.aba === a[0]) + '">' + a[1] + '</button>';
             }).join('') + '</div>' +
             '<a class="menu-crm" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Acessar CRM <span aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a>' +
-            (jaInstalado() ? '' : '<button type="button" class="menu-app"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Instalar app no celular</button>') +
+            (jaInstalado() ? '' : '<button type="button" class="menu-app"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>App no celular</button>') +
           '</nav></div>' +
           '<img src="assets/iago.png" alt="Iago, mascote da Usadosbr"></div>' +
         '<div class="giro-palco"><div class="giro" id="giro" role="tabpanel">' + conteudoInicio(INICIO.aba) + '</div></div>' +
