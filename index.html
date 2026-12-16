@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Materiais Usadosbr</title>
 <meta name="description" content="Vídeos tutoriais da Usadosbr.">
-<link rel="icon" href="assets/icone-u.png">
+<link rel="icon" href="assets/icone-192.png">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B2D4E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Materiais">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
@@ -64,7 +70,7 @@
   }
   .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; flex-shrink: 0; }
   .marca img { height: 28px; width: auto; display: block; }
-  @media (max-width: 599px) { .marca img { height: 22px; } }
+  @media (max-width: 599px) { .marca img { height: 22px; } .topo .busca { order: 3; flex-basis: 100%; margin-left: 0; } }
   .marca-texto { font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
   .marca-texto span { color: var(--lima); }
   .marca-sub { font-size: 13px; color: #B9CCE0; border-left: 1px solid #2B4D70; padding-left: 10px; }
@@ -604,7 +610,7 @@
   .vid-num { margin-top: 8px; font: 700 12px Poppins, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: #0F8A47; }
   .vid-num + h1 { margin-top: 2px; }
   .nav-vid small { white-space: nowrap; }
-  @media (max-width: 599px) { .nav-videos { gap: 8px; } .nav-vid { padding: 10px 12px; gap: 8px; } .nav-vid strong { display: none; } .nav-seta { width: 30px; height: 30px; } }
+  @media (max-width: 599px) { .nav-videos { gap: 8px; } .nav-vid { padding: 10px 12px; gap: 8px; } .nav-vid strong { display: none; } .nav-seta { width: 30px; height: 30px; } .nav-ant .nav-n { display: none; } }
   /* Miniaturas da lista ao lado: número no canto, etiquetas sem se sobrepor */
   .mini .passo-num { left: 6px; top: 6px; width: 24px; height: 24px; font-size: 12px; }
   .mini .tag-interno { left: 36px; top: 8px; font-size: 10px; padding: 1px 6px; }
@@ -1026,7 +1032,7 @@
   // Página inicial: menu (Área inicial / Quem somos / CRM) que gira no lugar, sem trocar de página,
   // e carrossel de cards com o do meio em destaque.
   var INICIO = { aba: 'inicio', sel: 1 };
-  var ABAS_INICIO = [['inicio', 'Área inicial'], ['quem', 'Quem somos'], ['crm', 'O que é o CRM com pré-aprovação']];
+  var ABAS_INICIO = [['inicio', 'Área inicial'], ['quem', 'Quem somos'], ['crm', 'O que é o CRM']];
 
   function cardsInicio() { return CARDS_INICIO.filter(function (c) { return c.id !== 'gn' || AREA_GN; }); }
 
@@ -1406,7 +1412,7 @@
       if (!o) return '<span class="nav-vid nav-' + lado + ' vazio" aria-hidden="true"></span>';
       return '<a class="nav-vid nav-' + lado + '" href="#' + esc(o.id) + '">' +
         (lado === 'ant' ? '<span class="nav-seta" aria-hidden="true">&larr;</span>' : '') +
-        '<span><small>' + rot + ' · ' + numero(o) + '</small><strong>' + esc(o.titulo) + '</strong></span>' +
+        '<span><small>' + rot + '<span class="nav-n"> · ' + (o.tipo === 'Apresentação' ? 'Apresentação' : numero(o)) + '</span></small><strong>' + esc(o.titulo) + '</strong></span>' +
         (lado === 'prox' ? '<span class="nav-seta" aria-hidden="true">&rarr;</span>' : '') + '</a>';
     }
 
