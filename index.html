@@ -642,15 +642,16 @@
   @keyframes giraEntra { from { transform: rotateY(-90deg) scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
 
   /* Carrossel */
-  .cf { position: relative; height: 560px; margin-top: 6px; perspective: 1400px; }
+  .cf { position: relative; height: 560px; margin-top: 6px; }
   .giro-palco { overflow-x: clip; overflow-y: visible; }
-  .cf-trilho { position: absolute; inset: 0 0 60px; transform-style: preserve-3d; }
-  .cv-pe { position: absolute; left: 50%; top: 18px; width: 300px; margin-left: -150px; z-index: 1;
+  .cf-trilho { position: absolute; inset: 0 0 60px; }
+  .cv-pe { position: absolute; left: 50%; top: 18px; width: 320px; margin-left: -160px; z-index: 1;
     transition: transform .55s cubic-bezier(.2,.8,.3,1), opacity .4s ease, filter .4s ease;
     -webkit-box-reflect: below 6px linear-gradient(transparent 72%, rgba(255,255,255,.22)); }
-  .cv-pe.p-centro { transform: translateX(0) translateZ(80px) scale(1.06); z-index: 3; }
-  .cv-pe.p-esq { transform: translateX(-320px) translateZ(-60px) rotateY(24deg) scale(.86); opacity: .9; }
-  .cv-pe.p-dir { transform: translateX(320px) translateZ(-60px) rotateY(-24deg) scale(.86); opacity: .9; }
+  /* Sem 3D e sem escala no card do meio: assim o texto fica nítido (transformação 3D deixa a imagem esticada) */
+  .cv-pe.p-centro { transform: none; z-index: 3; }
+  .cv-pe.p-esq { transform: translate(-330px, 34px) scale(.86); opacity: .92; }
+  .cv-pe.p-dir { transform: translate(330px, 34px) scale(.86); opacity: .92; }
   .cv-pe.p-esq .cv, .cv-pe.p-dir .cv { cursor: pointer; filter: saturate(.85) brightness(.9); }
 
   .cv { --c1: #0B6B3A; --c2: #19C267; --fio: rgba(169,227,75,.8);
@@ -660,8 +661,6 @@
     clip-path: polygon(14% 0, 86% 0, 100% 7%, 100% 92%, 92% 100%, 8% 100%, 0 92%, 0 7%); }
   .cv::before { content: ""; position: absolute; inset: 8px; pointer-events: none; border: 1.5px solid var(--fio);
     clip-path: polygon(14% 0, 86% 0, 100% 7%, 100% 92%, 92% 100%, 8% 100%, 0 92%, 0 7%); }
-  .cv::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.16) 48%, transparent 60%); }
   .cv:focus-visible { outline: none; }
   .cv-pe.p-centro:focus-within .cv { outline: 3px solid var(--lima); outline-offset: -3px; }
   .cv-egv { --c1: #0B2D4E; --c2: #2F80ED; }
@@ -687,8 +686,8 @@
   .cf-seta { position: absolute; top: 230px; z-index: 5; width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
     background: #fff; color: var(--navy); font: 700 30px/1 Poppins, sans-serif; display: grid; place-items: center; padding-bottom: 4px;
     box-shadow: 0 8px 20px rgba(11,45,78,.28); transition: transform .15s ease, background .15s ease; }
-  .cf-ant { left: calc(50% - 190px); }
-  .cf-prox { right: calc(50% - 190px); }
+  .cf-ant { left: calc(50% - 200px); }
+  .cf-prox { right: calc(50% - 200px); }
   .cf-seta:hover { background: var(--verde); color: #fff; transform: scale(1.08); }
   .cf-seta:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
 
@@ -727,9 +726,8 @@
   @media (max-width: 860px) {
     .cf { height: 540px; }
     .cv-pe { width: 280px; margin-left: -140px; }
-    .cv-pe.p-esq { transform: translateX(-150px) translateZ(-120px) rotateY(30deg) scale(.78); opacity: .45; }
-    .cv-pe.p-dir { transform: translateX(150px) translateZ(-120px) rotateY(-30deg) scale(.78); opacity: .45; }
-    .cv-pe.p-centro { transform: translateZ(40px) scale(1); }
+    .cv-pe.p-esq { transform: translate(-170px, 30px) scale(.8); opacity: .45; }
+    .cv-pe.p-dir { transform: translate(170px, 30px) scale(.8); opacity: .45; }
     .cf-ant { left: 2px; } .cf-prox { right: 2px; }
     .cf-seta { width: 44px; height: 44px; font-size: 26px; top: 220px; }
     .pi-grade, .pi-passos { grid-template-columns: 1fr 1fr; }
@@ -742,6 +740,11 @@
     .cv-pe { width: 270px; margin-left: -135px; }
   }
   @media (prefers-reduced-motion: reduce) { .cv-pe { transition: none; } }
+  /* Rodapé: faixa azul no fim do site, igual ao topo */
+  #tela-app:not([hidden]) { min-height: 100vh; display: flex; flex-direction: column; }
+  #tela-app > main { flex: 1 0 auto; width: 100%; }
+  .rodape { margin-top: 32px; background: var(--navy); color: #B9CCE0; padding: 22px 16px; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: 13px; text-align: center; }
+  .rodape img { height: 22px; width: auto; }
 </style>
 </head>
 <body>
@@ -798,6 +801,7 @@
 </header>
 
 <main id="app" tabindex="-1"></main>
+<footer class="rodape"><img src="assets/logo-usadosbr-negativo.svg" alt="Usadosbr"><span>Vídeos e materiais para usar tudo sozinho, no seu tempo.</span></footer>
 </div>
 
 <div class="carregando" id="tela-carregando" role="status">Carregando…</div>
