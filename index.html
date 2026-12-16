@@ -751,6 +751,43 @@
   #tela-app > main { flex: 1 0 auto; width: 100%; }
   .rodape { margin-top: 32px; background: var(--navy); color: #B9CCE0; padding: 22px 16px; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: 13px; text-align: center; }
   .rodape img { height: 22px; width: auto; }
+  /* Instalar app no celular */
+  .menu-app { font: 600 14px Poppins, sans-serif; padding: 9px 18px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 7px; border: 1.5px dashed rgba(169,227,75,.8); background: transparent; color: var(--lima); }
+  .menu-app:hover { background: rgba(169,227,75,.12); }
+  .menu-app:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  @media (max-width: 760px) { .menu-app { padding: 8px 12px; font-size: 13px; } }
+  .dlg-app { border: 0; padding: 0; border-radius: 18px; width: min(860px, calc(100vw - 24px)); max-height: calc(100vh - 24px); background: #fff; color: var(--text); }
+  .dlg-app::backdrop { background: rgba(6,25,44,.6); }
+  .app-caixa { position: relative; padding: 24px; }
+  .app-fechar { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #EEF3F8; font-size: 22px; cursor: pointer; color: var(--navy); }
+  .app-topo { display: flex; gap: 14px; align-items: flex-start; padding-right: 36px; }
+  .app-topo h2 { margin: 0 0 4px; font: 700 20px Poppins, sans-serif; color: var(--navy); }
+  .app-topo p { margin: 0; color: #5B6B7C; font-size: 14px; }
+  .app-instalar { margin-top: 14px; font: 700 15px Poppins, sans-serif; padding: 10px 20px; border-radius: 999px; border: 0; background: var(--verde); color: #fff; cursor: pointer; }
+  .app-abas { display: flex; gap: 8px; margin: 18px 0 12px; flex-wrap: wrap; }
+  .app-abas button { font: 600 14px Poppins, sans-serif; padding: 8px 16px; border-radius: 999px; border: 1.5px solid #D9E2EC; background: #fff; color: var(--navy); cursor: pointer; }
+  .app-abas button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .app-passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .app-passo { margin: 0; text-align: center; }
+  .app-passo svg { width: 100%; max-width: 170px; height: auto; display: block; margin: 0 auto 8px; filter: drop-shadow(0 6px 10px rgba(11,45,78,.18)); }
+  .app-passo figcaption { font-size: 14px; line-height: 1.4; color: var(--text); }
+  .app-obs { margin: 16px 0 0; padding: 10px 12px; border-radius: 10px; background: #F5F7FA; font-size: 13px; color: #5B6B7C; }
+  @media (max-width: 599px) {
+    .app-caixa { padding: 18px 16px; }
+    .app-topo h2 { font-size: 17px; }
+    .app-passos { grid-template-columns: 1fr; }
+    .app-passo { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center; text-align: left; }
+    .app-passo svg { margin: 0; }
+  }
+  /* Faixa do Olá centralizada (o padding da esquerda equilibra o Iago da direita) */
+  @media (min-width: 761px) {
+    .boas-vindas .bv-texto { text-align: center; padding-left: clamp(84px, 11vh, 130px); }
+    .menu-ini, .menu-abas { justify-content: center; }
+  }
+  /* Rodapé sempre à vista, em qualquer tamanho de tela */
+  .rodape { position: sticky; bottom: 0; z-index: 20; margin-top: 24px; padding: 12px 16px; }
+  .rodape img { height: 18px; }
 </style>
 </head>
 <body>
@@ -1147,6 +1184,116 @@
     if (e.key === 'ArrowRight') { e.preventDefault(); moverCard(1); }
   });
 
+  // ---------- Instalar o site como app no celular ----------
+  var instalarPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); instalarPrompt = e; });
+  function jaInstalado() {
+    return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  }
+  function telaCel(conteudo, legenda) {
+    return '<figure class="app-passo"><svg viewBox="0 0 120 230" role="img" aria-label="' + esc(legenda) + '">' +
+      '<rect x="3" y="3" width="114" height="224" rx="18" fill="#0B2D4E"/>' +
+      '<rect x="9" y="14" width="102" height="202" rx="10" fill="#F5F7FA"/>' +
+      '<rect x="46" y="7" width="28" height="4" rx="2" fill="#2A4A6B"/>' + conteudo + '</svg>' +
+      '<figcaption>' + legenda + '</figcaption></figure>';
+  }
+  var APP_ALVO = '<circle cx="0" cy="0" r="11" fill="none" stroke="#19C267" stroke-width="3"/>';
+  function alvo(x, y) { return '<g transform="translate(' + x + ' ' + y + ')">' + APP_ALVO + '</g>'; }
+  function iconeU(x, y, s) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><rect width="40" height="40" rx="9" fill="#0B2D4E"/>' +
+      '<path d="M8 15h9M6 20h9M9 25h9" stroke="#19C267" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M19 11v11a6 6 0 0 0 12 0V11" fill="none" stroke="#19C267" stroke-width="4" stroke-linecap="round"/></g>';
+  }
+  function siteNaTela(topo) {
+    var y = topo ? 34 : 18;
+    return '<rect x="9" y="' + y + '" width="102" height="14" fill="#0B2D4E"/>' +
+      '<rect x="16" y="' + (y + 22) + '" width="88" height="30" rx="5" fill="#123E68"/>' +
+      '<rect x="26" y="' + (y + 60) + '" width="68" height="70" rx="6" fill="#2F80ED"/>' +
+      '<rect x="36" y="' + (y + 112) + '" width="48" height="8" rx="4" fill="#fff"/>';
+  }
+  function telaInicial(legenda) {
+    var g = '';
+    for (var i = 0; i < 12; i++) {
+      var x = 18 + (i % 4) * 22, y = 36 + Math.floor(i / 4) * 30;
+      g += '<rect x="' + x + '" y="' + y + '" width="16" height="16" rx="4" fill="#C9D4E0"/>';
+    }
+    return telaCel(g + iconeU(40, 132, .9) + '<text x="58" y="182" font-size="8" text-anchor="middle" font-family="Poppins,sans-serif" fill="#0B2D4E" font-weight="700">Materiais</text>' +
+      '<circle cx="58" cy="150" r="25" fill="none" stroke="#19C267" stroke-width="3"/>', legenda);
+  }
+  function passosAndroid() {
+    var barra = '<rect x="9" y="14" width="102" height="18" fill="#fff"/><rect x="14" y="18" width="80" height="10" rx="5" fill="#E8EEF4"/>' +
+      '<text x="20" y="25.5" font-size="5.5" font-family="sans-serif" fill="#5B6B7C">usadosbr-hub.github.io</text>' +
+      '<circle cx="103" cy="20" r="1.4" fill="#13202E"/><circle cx="103" cy="23" r="1.4" fill="#13202E"/><circle cx="103" cy="26" r="1.4" fill="#13202E"/>';
+    var menu = '<rect x="44" y="30" width="64" height="96" rx="5" fill="#fff" stroke="#D9E2EC"/>' +
+      ['Nova guia', 'Favoritos', 'Histórico', 'Compartilhar'].map(function (t, i) {
+        return '<text x="51" y="' + (44 + i * 13) + '" font-size="6" font-family="sans-serif" fill="#5B6B7C">' + t + '</text>';
+      }).join('') +
+      '<rect x="46" y="94" width="60" height="22" rx="4" fill="#E3F8EC" stroke="#19C267" stroke-width="1.5"/>' +
+      '<text x="51" y="103" font-size="5.6" font-family="sans-serif" font-weight="700" fill="#0B2D4E">Adicionar à</text>' +
+      '<text x="51" y="111" font-size="5.6" font-family="sans-serif" font-weight="700" fill="#0B2D4E">tela inicial</text>';
+    return telaCel(barra + siteNaTela(true) + alvo(103, 23), '1. No Chrome, toque nos três pontinhos, no canto de cima') +
+      telaCel(barra + siteNaTela(true) + menu, '2. Toque em "Adicionar à tela inicial" (ou "Instalar app") e confirme') +
+      telaInicial('3. Pronto: o app Materiais aparece na tela inicial');
+  }
+  function passosIphone() {
+    var barra = '<rect x="9" y="186" width="102" height="30" fill="#fff"/><rect x="18" y="190" width="84" height="10" rx="5" fill="#E8EEF4"/>' +
+      '<text x="27" y="197.5" font-size="5.5" font-family="sans-serif" fill="#5B6B7C">usadosbr-hub.github.io</text>' +
+      '<g transform="translate(60 208)" fill="none" stroke="#2F80ED" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M-4 -2v6h8v-6"/><path d="M0 1v-8M-2.5 -4.5L0 -7l2.5 2.5"/></g>';
+    var folha = '<rect x="9" y="96" width="102" height="120" rx="8" fill="#fff" stroke="#D9E2EC"/>' +
+      ['Copiar', 'Adicionar aos Favoritos', 'Buscar na Página'].map(function (t, i) {
+        return '<text x="17" y="' + (114 + i * 14) + '" font-size="6" font-family="sans-serif" fill="#5B6B7C">' + t + '</text>';
+      }).join('') +
+      '<rect x="12" y="154" width="96" height="18" rx="4" fill="#E3F8EC" stroke="#19C267" stroke-width="1.5"/>' +
+      '<text x="17" y="165.5" font-size="6" font-family="sans-serif" font-weight="700" fill="#0B2D4E">Adicionar à Tela de Início</text>' +
+      '<g transform="translate(100 163)" fill="none" stroke="#0B2D4E" stroke-width="1.1"><rect x="-4" y="-4" width="8" height="8" rx="2"/><path d="M0 -2v4M-2 0h4"/></g>';
+    return telaCel(siteNaTela(false) + barra + alvo(60, 206), '1. No Safari, toque no botão de compartilhar, embaixo') +
+      telaCel(siteNaTela(false) + folha, '2. Role e toque em "Adicionar à Tela de Início", depois em Adicionar') +
+      telaInicial('3. Pronto: o app Materiais aparece na tela de início');
+  }
+  function abrirInstalarApp() {
+    var d = document.getElementById('dlg-app');
+    if (!d) {
+      d = document.createElement('dialog');
+      d.id = 'dlg-app';
+      d.className = 'dlg-app';
+      d.setAttribute('aria-labelledby', 'dlg-app-tit');
+      document.body.appendChild(d);
+      d.addEventListener('click', function (e) {
+        if (e.target === d || e.target.closest('.app-fechar')) { d.close(); return; }
+        var aba = e.target.closest('[data-so]');
+        if (aba) mostrarSO(aba.getAttribute('data-so'));
+        if (e.target.closest('.app-instalar') && instalarPrompt) {
+          instalarPrompt.prompt();
+          instalarPrompt.userChoice.then(function () { instalarPrompt = null; d.close(); });
+        }
+      });
+    }
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    d.innerHTML =
+      '<div class="app-caixa">' +
+        '<button type="button" class="app-fechar" aria-label="Fechar">&times;</button>' +
+        '<div class="app-topo">' + '<svg viewBox="0 0 40 40" width="48" height="48" aria-hidden="true">' + iconeU(0, 0, 1).replace(/^<g transform="translate\(0 0\) scale\(1\)">/, '<g>') + '</svg>' +
+          '<div><h2 id="dlg-app-tit">Instale os Materiais no seu celular</h2>' +
+          '<p>Ele fica na tela inicial com o ícone da Usadosbr e abre em tela cheia, como um aplicativo, sem a barra do navegador.</p></div></div>' +
+        (instalarPrompt ? '<button type="button" class="app-instalar">Instalar agora</button>' : '') +
+        '<div class="app-abas" role="tablist">' +
+          '<button type="button" role="tab" data-so="android">Android (Chrome)</button>' +
+          '<button type="button" role="tab" data-so="iphone">iPhone (Safari)</button></div>' +
+        '<div class="app-passos" data-painel="android">' + passosAndroid() + '</div>' +
+        '<div class="app-passos" data-painel="iphone">' + passosIphone() + '</div>' +
+        '<p class="app-obs">Abriu pelo WhatsApp ou outro app? Toque nos três pontinhos e escolha "Abrir no Chrome" ou "Abrir no Safari" antes de seguir os passos.</p>' +
+      '</div>';
+    mostrarSO(ios ? 'iphone' : 'android');
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+  function mostrarSO(so) {
+    var d = document.getElementById('dlg-app');
+    d.querySelectorAll('[data-so]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-so') === so)); });
+    d.querySelectorAll('[data-painel]').forEach(function (p) { p.hidden = p.getAttribute('data-painel') !== so; });
+  }
+  document.addEventListener('click', function (e) { if (e.target.closest('.menu-app')) abrirInstalarApp(); });
+
   function renderInicio() {
     document.title = 'Materiais Usadosbr';
     document.body.classList.add('pg-inicio');
@@ -1161,6 +1308,7 @@
               return '<button type="button" role="tab" data-aba="' + a[0] + '" aria-selected="' + (INICIO.aba === a[0]) + '">' + a[1] + '</button>';
             }).join('') + '</div>' +
             '<a class="menu-crm" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Acessar CRM <span aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a>' +
+            (jaInstalado() ? '' : '<button type="button" class="menu-app"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Instalar app no celular</button>') +
           '</nav></div>' +
           '<img src="assets/iago.png" alt="Iago, mascote da Usadosbr"></div>' +
         '<div class="giro-palco"><div class="giro" id="giro" role="tabpanel">' + conteudoInicio(INICIO.aba) + '</div></div>' +
