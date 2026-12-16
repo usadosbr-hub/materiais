@@ -32,7 +32,7 @@ O botão "Entrar com Google" usa o mesmo Client ID do CRM Credicarro.
 
 1. Abra console.cloud.google.com → projeto do CRM → **APIs e serviços → Credenciais**.
 2. Abra o **ID do cliente OAuth** do CRM.
-3. Em **Origens JavaScript autorizadas**, adicione `https://danielsilva-bit.github.io` e salve.
+3. Em **Origens JavaScript autorizadas**, adicione `https://usadosbr-hub.github.io` e salve (o endereço antigo `https://danielsilva-bit.github.io` pode continuar na lista).
 4. Em **Tela de consentimento OAuth** (ou "Público-alvo"), confira o **Tipo de usuário**:
    - **Externo** e **Em produção**: qualquer conta Google consegue fazer login (o cofre decide quem vê).
    - **Interno**: só contas @usadosbr.com conseguem fazer login. Pessoas de fora vão ser barradas pelo Google.
