@@ -647,9 +647,8 @@
   .cf-trilho { position: absolute; inset: 0 0 60px; transform-style: preserve-3d; }
   .cv-pe { position: absolute; left: 50%; top: 18px; width: 300px; margin-left: -150px; z-index: 1;
     transition: transform .55s cubic-bezier(.2,.8,.3,1), opacity .4s ease, filter .4s ease;
-    filter: drop-shadow(0 22px 22px rgba(6,25,44,.38));
     -webkit-box-reflect: below 6px linear-gradient(transparent 72%, rgba(255,255,255,.22)); }
-  .cv-pe.p-centro { transform: translateX(0) translateZ(80px) scale(1.06); z-index: 3; filter: drop-shadow(0 34px 30px rgba(6,25,44,.45)); }
+  .cv-pe.p-centro { transform: translateX(0) translateZ(80px) scale(1.06); z-index: 3; }
   .cv-pe.p-esq { transform: translateX(-320px) translateZ(-60px) rotateY(24deg) scale(.86); opacity: .9; }
   .cv-pe.p-dir { transform: translateX(320px) translateZ(-60px) rotateY(-24deg) scale(.86); opacity: .9; }
   .cv-pe.p-esq .cv, .cv-pe.p-dir .cv { cursor: pointer; filter: saturate(.85) brightness(.9); }
@@ -664,7 +663,7 @@
   .cv::after { content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.16) 48%, transparent 60%); }
   .cv:focus-visible { outline: none; }
-  .cv-pe.p-centro:focus-within { filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px var(--lima)) drop-shadow(0 34px 30px rgba(6,25,44,.45)); }
+  .cv-pe.p-centro:focus-within .cv { outline: 3px solid var(--lima); outline-offset: -3px; }
   .cv-egv { --c1: #0B2D4E; --c2: #2F80ED; }
   .cv-gn { --c1: #06192C; --c2: #11487D; --fio: rgba(169,227,75,.95); }
   .cv-topo { align-self: stretch; display: flex; justify-content: space-between; align-items: flex-start; padding: 0 6px; }
@@ -700,7 +699,7 @@
       radial-gradient(ellipse at 50% 40%, rgba(25,194,103,.35), transparent 60%),
       radial-gradient(ellipse at 50% 50%, #DCE6F0 0%, #EEF3F8 55%, transparent 72%);
     -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 45%, transparent 72%); mask-image: radial-gradient(ellipse at 50% 50%, #000 45%, transparent 72%); }
-  .cf-pontos { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+  .cf-pontos { display: flex; justify-content: center; gap: 8px; margin-top: 90px; }
   .cf-pontos i { width: 8px; height: 8px; border-radius: 999px; background: #C4D1DE; transition: width .3s ease, background .3s ease; }
   .cf-pontos i.on { width: 26px; background: var(--verde); }
 
