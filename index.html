@@ -605,6 +605,11 @@
   .vid-num + h1 { margin-top: 2px; }
   .nav-vid small { white-space: nowrap; }
   @media (max-width: 599px) { .nav-videos { gap: 8px; } .nav-vid { padding: 10px 12px; gap: 8px; } .nav-vid strong { display: none; } .nav-seta { width: 30px; height: 30px; } }
+  /* Miniaturas da lista ao lado: número no canto, etiquetas sem se sobrepor */
+  .mini .passo-num { left: 6px; top: 6px; width: 24px; height: 24px; font-size: 12px; }
+  .mini .tag-interno { left: 36px; top: 8px; font-size: 10px; padding: 1px 6px; }
+  .mini .tag-visto { top: auto; right: auto; left: 6px; bottom: 6px; font-size: 10px; padding: 1px 6px; }
+  .mini.atual .passo-num { background: var(--verde); color: #fff; }
 </style>
 </head>
 <body>
@@ -1182,7 +1187,7 @@
       '<aside class="mais" aria-labelledby="mais-t"><h2 id="mais-t">Vídeos desta trilha</h2><div class="lista">' +
         lista.map(function (o, i) {
           var atual = o === v;
-          return '<a class="mini' + (atual ? ' atual' : '') + '" href="#' + esc(o.id) + '"' + (atual ? ' aria-current="true"' : '') + '>' + thumb(o) +
+          return '<a class="mini' + (atual ? ' atual' : '') + '" href="#' + esc(o.id) + '"' + (atual ? ' aria-current="true"' : '') + '>' + thumb(o, i + 1) +
             '<div><div class="mini-num">' + numero(o) + (atual ? ' · Assistindo agora' : '') + '</div>' +
             '<h3>' + esc(o.titulo) + '</h3><div class="canal">Usadosbr</div></div></a>';
         }).join('') +
