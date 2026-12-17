@@ -961,6 +961,24 @@
   .ca-selos li::before { content: ""; display: inline-block; width: 9px; height: 5px; margin: 0 8px 3px 0; border-left: 2.5px solid #0F8A47; border-bottom: 2.5px solid #0F8A47; transform: rotate(-45deg); }
   @media (prefers-reduced-motion: reduce) { .ca-investe .pi-preco { transition: none !important; } }
   .ca-lojas { margin: 4px 0 0; font-size: 14px; color: #44576A; text-align: center; }
+  /* Quem somos animado */
+  .qs-topo { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
+  .qs-hub { max-width: 330px; }
+  .qs-hub .ca-hub-no { width: 38%; }
+  .qs-centro { background: radial-gradient(circle at 30% 30%, #1A4F82, var(--navy)); }
+  .qs-centro img { width: 78%; height: auto; }
+  .qs-centro span { margin-top: 2px; }
+  .qs-hub.vivo .qs-centro { animation: qsBrilho 3s 1.6s infinite; }
+  @keyframes qsBrilho { 0%, 100% { box-shadow: 0 0 0 0 rgba(25,194,103,.45); } 60% { box-shadow: 0 0 0 16px rgba(25,194,103,0); } }
+  .qs-grade { margin-top: 22px; }
+  .qs-item { position: relative; overflow: hidden; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), box-shadow .25s; transition-delay: var(--d, 0ms), var(--d, 0ms), 0ms; }
+  .qs-item:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(11,45,78,.12); }
+  .pi-item .qs-ic { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--navy); color: var(--lima); margin-bottom: 10px; }
+  .pi-item .qs-ic svg { width: 22px; height: 22px; }
+  .qs-traco { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: linear-gradient(90deg, var(--verde), var(--lima)); transform: scaleX(0); transform-origin: left; transition: transform .9s ease; transition-delay: calc(var(--d, 0ms) + .4s); }
+  .qs-item.vivo .qs-traco { transform: scaleX(1); }
+  @media (max-width: 760px) { .qs-topo { grid-template-columns: 1fr; } .qs-hub { max-width: 300px; } }
+  @media (prefers-reduced-motion: reduce) { .qs-traco { transition: none !important; } .qs-hub .qs-centro { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -1264,25 +1282,29 @@
 
 
   // Apresentação do CRM que se monta conforme a pessoa desce a página (aba "O que é o CRM")
+  var ico = {
+    leads: '<path d="M4 6h16M4 12h10M4 18h6"/>',
+    aprov: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    zap: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5"/>',
+    painel: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    kanban: '<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/>',
+    agenda: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    mira: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+    celular: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+    tela: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    upload: '<path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/>',
+    filtro: '<path d="M3 5h18l-7 8v6l-4-2v-4z"/>',
+    loja: '<path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6"/>',
+    predio: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/>',
+    escudo: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    banco: '<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+    pessoa: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    play: '<path d="M6 3l13 9-13 9z"/>',
+    apple: '<path d="M16 13c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.3-.1-2.6.8-3.3.8s-1.7-.8-2.8-.8C7.1 8 5.7 8.9 5 10.2c-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.2s1.5-.7 2.8-.7 1.7.7 2.8.7c1.2 0 1.9-1.1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4S16 15.5 16 13zM14 6.4c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.6.9.1 1.9-.5 2.5-1.2z"/>'
+  };
+  function svg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ico[k] + '</svg>'; }
   function apresentacaoCRM() {
-    var ico = {
-      leads: '<path d="M4 6h16M4 12h10M4 18h6"/>',
-      aprov: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
-      zap: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5"/>',
-      painel: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-      kanban: '<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/>',
-      agenda: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-      mira: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
-      celular: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
-      tela: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
-      upload: '<path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/>',
-      filtro: '<path d="M3 5h18l-7 8v6l-4-2v-4z"/>',
-      pessoa: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
-      email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
-      play: '<path d="M6 3l13 9-13 9z"/>',
-      apple: '<path d="M16 13c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.3-.1-2.6.8-3.3.8s-1.7-.8-2.8-.8C7.1 8 5.7 8.9 5 10.2c-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.2s1.5-.7 2.8-.7 1.7.7 2.8.7c1.2 0 1.9-1.1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4S16 15.5 16 13zM14 6.4c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.6.9.1 1.9-.5 2.5-1.2z"/>'
-    };
-    function svg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ico[k] + '</svg>'; }
     function topico(n, nome) { return '<div class="ca-topico rv"><span class="ca-n">' + n + '</span><span class="ca-linha"></span><span class="ca-nome">' + nome + '</span></div>'; }
     var pontas = [['leads', 'Leads', 'Base própria, LP e site'], ['aprov', 'Pré-aprovação', 'Crédito analisado em lote'], ['zap', 'Atendimento', 'WhatsApp, tarefas e notas'], ['painel', 'Gestão', 'Funil e conversão']];
     return '<div class="crm-apres">' +
@@ -1394,16 +1416,27 @@
 
   function conteudoInicio(aba) {
     if (aba === 'quem') {
-      return '<div class="painel-ini">' +
-        '<span class="pi-tag">Quem somos</span>' +
-        '<h2>Usadosbr: tecnologia para vender veículos com crédito, sem complicação</h2>' +
-        '<p class="pi-lead">A Usadosbr conecta lojas, concessionárias, corretoras e parceiros financeiros com ferramentas simples para encontrar quem pode comprar e fechar mais negócios.</p>' +
-        '<div class="pi-grade">' +
-          '<div class="pi-item"><strong>Tudo em 1</strong><span>O CRM da Usadosbr: base de clientes, pré-aprovação, atendimento e dashboard no mesmo lugar.</span></div>' +
-          '<div class="pi-item"><strong>EGV Auto Service</strong><span>Crédito com Garantia de Veículo para corretoras, com cadastro pela LP de vendas e acesso ao CRM.</span></div>' +
-          '<div class="pi-item"><strong>Materiais</strong><span>Vídeos curtos e passo a passo para cada etapa, para você usar tudo sozinho, quando quiser.</span></div>' +
+      return '<div class="painel-ini qs">' +
+        '<div class="qs-topo">' +
+          '<div class="qs-texto">' +
+            '<span class="pi-tag rv">Quem somos</span>' +
+            '<h2 class="rv" style="--d:120ms">Usadosbr: tecnologia para vender veículos com crédito, sem complicação</h2>' +
+            '<p class="pi-lead rv" style="--d:240ms">A Usadosbr conecta lojas, concessionárias, corretoras e parceiros financeiros com ferramentas simples para encontrar quem pode comprar e fechar mais negócios.</p>' +
+          '</div>' +
+          '<div class="ca-hub qs-hub rv" style="--d:200ms" aria-hidden="true">' +
+            '<svg class="ca-hub-linhas" viewBox="0 0 300 300"><path d="M150 150L52 52M150 150L248 52M150 150L52 248M150 150L248 248"/></svg>' +
+            '<div class="ca-hub-centro qs-centro"><img src="assets/logo-usadosbr-negativo.svg" alt=""><span>conecta</span></div>' +
+            [['loja', 'Lojas', 'seminovos'], ['predio', 'Concessionárias', '0km e seminovos'], ['escudo', 'Corretoras', 'EGV Auto Service'], ['banco', 'Parceiros', 'crédito e financiamento']]
+              .map(function (p, i) { return '<div class="ca-hub-no n' + i + '">' + svg(p[0]) + '<strong>' + p[1] + '</strong><span>' + p[2] + '</span></div>'; }).join('') +
+          '</div>' +
         '</div>' +
-        '<button type="button" class="pi-volta" data-aba="inicio">Escolher a minha área <span aria-hidden="true">&rarr;</span></button>' +
+        '<div class="pi-grade qs-grade">' +
+          [['tela', 'Tudo em 1', 'O CRM da Usadosbr: base de clientes, pré-aprovação, atendimento e dashboard no mesmo lugar.'],
+           ['escudo', 'EGV Auto Service', 'Crédito com Garantia de Veículo para corretoras, com cadastro pela LP de vendas e acesso ao CRM.'],
+           ['play', 'Materiais', 'Vídeos curtos e passo a passo para cada etapa, para você usar tudo sozinho, quando quiser.']]
+            .map(function (p, i) { return '<div class="pi-item qs-item rv" style="--d:' + (150 + i * 180) + 'ms"><span class="qs-ic">' + svg(p[0]) + '</span><strong>' + p[1] + '</strong><span>' + p[2] + '</span><i class="qs-traco" aria-hidden="true"></i></div>'; }).join('') +
+        '</div>' +
+        '<button type="button" class="pi-volta rv" style="--d:300ms" data-aba="inicio">Escolher a minha área <span aria-hidden="true">&rarr;</span></button>' +
       '</div>';
     }
     if (aba === 'crm') {
