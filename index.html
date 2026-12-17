@@ -788,6 +788,7 @@
   /* Rodapé sempre à vista, em qualquer tamanho de tela */
   .rodape { position: sticky; bottom: 0; z-index: 20; margin-top: 24px; padding: 12px 16px; }
   .rodape img { height: 18px; }
+  @media (max-width: 599px) { .rodape { padding: 8px 12px; gap: 4px 8px; font-size: 11.5px; } .rodape img { height: 14px; } }
   .app-oficial { margin-top: 18px; padding: 16px; border-radius: 14px; background: linear-gradient(135deg, #0B2D4E, #12477A); color: #fff; }
   .app-oficial h3 { margin: 0 0 4px; font: 700 16px Poppins, sans-serif; }
   .app-oficial p { margin: 0 0 12px; font-size: 14px; color: #C9D8E8; }
@@ -806,6 +807,20 @@
   .app-telas figure { margin: 0; }
   .app-telas img { width: 100%; height: auto; display: block; border-radius: 10px; }
   @media (max-width: 599px) { .app-telas { gap: 6px; } .app-telas img { border-radius: 6px; } }
+  /* Aba Preços */
+  .pi-precos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0 0 18px; }
+  .pi-preco { padding: 20px; border-radius: 16px; background: #F3F7FB; border: 1.5px solid #D9E2EC; display: grid; gap: 4px; }
+  .pi-preco.destaque { background: linear-gradient(135deg, #0B2D4E, #12477A); border-color: var(--lima); color: #fff; }
+  .pp-quando { font: 700 12px Poppins, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: #0F8A47; }
+  .pi-preco.destaque .pp-quando { color: var(--lima); }
+  .pi-preco strong { font: 800 38px Poppins, sans-serif; color: var(--navy); line-height: 1.1; }
+  .pi-preco.destaque strong { color: #fff; }
+  .pi-preco strong small { font-size: 18px; font-weight: 700; }
+  .pi-preco strong em { font-style: normal; font-size: 16px; font-weight: 600; opacity: .75; }
+  .pp-obs { font-size: 14px; color: #44576A; }
+  .pi-preco.destaque .pp-obs { color: #C9D8E8; }
+  .pi-incluso { margin: 0 0 22px; padding-left: 20px; display: grid; gap: 6px; color: #44576A; font-size: 15px; }
+  @media (max-width: 599px) { .pi-precos { grid-template-columns: 1fr; } .pi-preco strong { font-size: 32px; } }
 </style>
 </head>
 <body>
@@ -1087,7 +1102,7 @@
   // Página inicial: menu (Área inicial / Quem somos / CRM) que gira no lugar, sem trocar de página,
   // e carrossel de cards com o do meio em destaque.
   var INICIO = { aba: 'inicio', sel: 1 };
-  var ABAS_INICIO = [['inicio', 'Área inicial'], ['quem', 'Quem somos'], ['crm', 'O que é o CRM']];
+  var ABAS_INICIO = [['inicio', 'Área inicial'], ['quem', 'Quem somos'], ['crm', 'O que é o CRM'], ['precos', 'Preços']];
 
   function cardsInicio() { return CARDS_INICIO.filter(function (c) { return c.id !== 'gn' || AREA_GN; }); }
 
@@ -1119,6 +1134,28 @@
           '<div class="pi-item"><strong>Materiais</strong><span>Vídeos curtos e passo a passo para cada etapa, para você usar tudo sozinho, quando quiser.</span></div>' +
         '</div>' +
         '<button type="button" class="pi-volta" data-aba="inicio">Escolher a minha área <span aria-hidden="true">&rarr;</span></button>' +
+      '</div>';
+    }
+    if (aba === 'precos') {
+      return '<div class="painel-ini">' +
+        '<span class="pi-tag">Preços · EGV Auto Service</span>' +
+        '<h2>Comece pagando pouco e decida depois se continua</h2>' +
+        '<p class="pi-lead">Três meses para a corretora testar o CRM com pré-aprovação, sem fidelidade.</p>' +
+        '<div class="pi-precos">' +
+          '<div class="pi-preco destaque"><span class="pp-quando">Primeiros 3 meses</span>' +
+            '<strong><small>R$</small> 5,00<em>/mês</em></strong><span class="pp-obs">R$ 15,00 no total do período inicial</span></div>' +
+          '<div class="pi-preco"><span class="pp-quando">A partir do 4º mês</span>' +
+            '<strong><small>R$</small> 299,00<em>/mês</em></strong><span class="pp-obs">para continuar no Auto Service</span></div>' +
+        '</div>' +
+        '<ul class="pi-incluso">' +
+          '<li>Sem obrigação de permanência: a corretora decide se continua.</li>' +
+          '<li>Pagamento por PIX, depois de aceitar o termo na LP de vendas.</li>' +
+          '<li>Acesso ao CRM pelo computador e pelo app no celular.</li>' +
+        '</ul>' +
+        '<div class="pi-acoes">' +
+          '<a class="pi-btn" href="#apresentacao-egv">Ver a apresentação <span aria-hidden="true">&rarr;</span></a>' +
+          '<button type="button" class="pi-volta" data-aba="inicio">Escolher a minha área <span aria-hidden="true">&rarr;</span></button>' +
+        '</div>' +
       '</div>';
     }
     if (aba === 'crm') {
@@ -1366,6 +1403,7 @@
     var vids = VIDEOS.filter(function (v) { return (v.categoria || []).indexOf('egv') >= 0; })
       .sort(function (a, b) { return (b.gn ? 1 : 0) - (a.gn ? 1 : 0); });
     var vCad = vids.filter(function (v) { return v.gn; })[0];
+    var apresGN = apresentacoesComoMaterial().filter(function (a) { return a.categoria.indexOf('egv') >= 0; });
     var vBase = VIDEOS.filter(function (v) { return v.id === 'subir-base-crm'; })[0];
     var nome = String(USUARIO.nome || '').trim().split(/\s+/)[0];
     var lista = CORRETORAS || [];
@@ -1397,6 +1435,9 @@
           '<div class="acoes-gn"><a class="btn-gn" href="assets/modelo-base-egv.csv" download>Baixar planilha modelo</a>' +
           (vBase ? '<a class="btn-gn sec" href="#' + esc(vBase.id) + '">Ver o vídeo</a>' : '') + '</div></div>' +
       '</div>' +
+      (apresGN.length ? '<section class="secao" aria-labelledby="sec-gn-apres" style="margin-top:32px">' +
+        '<h2 class="secao-titulo" id="sec-gn-apres">Apresentação do CRM<span>use para apresentar o EGV Auto Service à corretora</span></h2>' +
+        grade(apresGN) + '</section>' : '') +
       '<section class="secao" aria-labelledby="minhas-corretoras" style="margin-top:32px">' +
         '<h2 class="secao-titulo" id="minhas-corretoras">Minhas corretoras no EGV<span>atualiza em poucos minutos</span></h2>' +
         tabela + '</section>' +
