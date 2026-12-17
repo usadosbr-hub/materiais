@@ -952,6 +952,14 @@
     border-radius: 14px; background: #E3F8EC; border: 1px solid #BDEBD0; }
   .gn-pdf strong { display: block; font: 700 15px Poppins, sans-serif; color: var(--navy); }
   .gn-pdf span { font-size: 14px; color: #44576A; }
+  .ca-investe h3 { margin: 0 0 16px; font: 700 21px/1.3 Poppins, sans-serif; color: var(--navy); }
+  .ca-investe .pi-preco { transform: translateY(18px) scale(.96); opacity: 0; transition: transform .6s cubic-bezier(.3,1.4,.5,1), opacity .6s; }
+  .ca-investe .pi-preco + .pi-preco { transition-delay: .25s; }
+  .ca-investe.vivo .pi-preco { transform: none; opacity: 1; }
+  .ca-selos { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ca-selos li { padding: 7px 14px; border-radius: 999px; background: #E3F8EC; color: #0F6B3A; font: 600 13.5px Poppins, sans-serif; }
+  .ca-selos li::before { content: ""; display: inline-block; width: 9px; height: 5px; margin: 0 8px 3px 0; border-left: 2.5px solid #0F8A47; border-bottom: 2.5px solid #0F8A47; transform: rotate(-45deg); }
+  @media (prefers-reduced-motion: reduce) { .ca-investe .pi-preco { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -1233,7 +1241,7 @@
   // Página inicial: menu (Área inicial / Quem somos / CRM) que gira no lugar, sem trocar de página,
   // e carrossel de cards com o do meio em destaque.
   var INICIO = { aba: 'inicio', sel: 1 };
-  var ABAS_INICIO = [['inicio', 'Área inicial'], ['quem', 'Quem somos'], ['crm', 'O que é o CRM'], ['precos', 'Preços']];
+  var ABAS_INICIO = [['inicio', 'Área inicial'], ['quem', 'Quem somos'], ['crm', 'O que é o CRM']];
 
   function cardsInicio() { return CARDS_INICIO.filter(function (c) { return c.id !== 'gn' || AREA_GN; }); }
 
@@ -1321,6 +1329,18 @@
         '<div class="ca-kpis"><div><strong class="ca-conta" data-ate="26" data-suf="%">0</strong><span>conversão</span></div><div><strong class="ca-conta" data-ate="7" data-suf=" dias">0</strong><span>tempo médio de venda</span></div></div>' +
       '</section>' +
 
+      topico('05', 'Investimento') +
+      '<section class="ca-bloco ca-investe rv">' +
+        '<h3>Comece pagando pouco e decida depois se continua</h3>' +
+        '<div class="pi-precos">' +
+          '<div class="pi-preco destaque"><span class="pp-quando">Primeiros 3 meses</span>' +
+            '<strong><small>R$</small> 5,00<em>/mês</em></strong><span class="pp-obs">R$ 15,00 no total do período inicial</span></div>' +
+          '<div class="pi-preco"><span class="pp-quando">A partir do 4º mês</span>' +
+            '<strong><small>R$</small> 299,00<em>/mês</em></strong><span class="pp-obs">para continuar no Auto Service</span></div>' +
+        '</div>' +
+        '<ul class="ca-selos"><li>Sem fidelidade</li><li>Pagamento por PIX após o termo na LP</li><li>Computador e app no celular</li></ul>' +
+      '</section>' +
+
       '<section class="ca-fim rv"><h3>Pronto para começar?</h3><p>Você faz tudo sozinho, no seu tempo. E, se travar, os vídeos estão aqui.</p>' +
         '<div class="pi-acoes"><a class="pi-btn" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Abrir o CRM <span aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a>' +
         '<button type="button" class="menu-app pi-app">' + svg('celular') + 'App no celular</button>' +
@@ -1383,28 +1403,6 @@
           '<div class="pi-item"><strong>Materiais</strong><span>Vídeos curtos e passo a passo para cada etapa, para você usar tudo sozinho, quando quiser.</span></div>' +
         '</div>' +
         '<button type="button" class="pi-volta" data-aba="inicio">Escolher a minha área <span aria-hidden="true">&rarr;</span></button>' +
-      '</div>';
-    }
-    if (aba === 'precos') {
-      return '<div class="painel-ini">' +
-        '<span class="pi-tag">Preços · EGV Auto Service</span>' +
-        '<h2>Comece pagando pouco e decida depois se continua</h2>' +
-        '<p class="pi-lead">Três meses para a corretora testar o CRM com pré-aprovação, sem fidelidade.</p>' +
-        '<div class="pi-precos">' +
-          '<div class="pi-preco destaque"><span class="pp-quando">Primeiros 3 meses</span>' +
-            '<strong><small>R$</small> 5,00<em>/mês</em></strong><span class="pp-obs">R$ 15,00 no total do período inicial</span></div>' +
-          '<div class="pi-preco"><span class="pp-quando">A partir do 4º mês</span>' +
-            '<strong><small>R$</small> 299,00<em>/mês</em></strong><span class="pp-obs">para continuar no Auto Service</span></div>' +
-        '</div>' +
-        '<ul class="pi-incluso">' +
-          '<li>Sem obrigação de permanência: a corretora decide se continua.</li>' +
-          '<li>Pagamento por PIX, depois de aceitar o termo na LP de vendas.</li>' +
-          '<li>Acesso ao CRM pelo computador e pelo app no celular.</li>' +
-        '</ul>' +
-        '<div class="pi-acoes">' +
-          '<a class="pi-btn" href="#apresentacao-egv">Ver a apresentação <span aria-hidden="true">&rarr;</span></a>' +
-          '<button type="button" class="pi-volta" data-aba="inicio">Escolher a minha área <span aria-hidden="true">&rarr;</span></button>' +
-        '</div>' +
       '</div>';
     }
     if (aba === 'crm') {
