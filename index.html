@@ -1154,6 +1154,34 @@
     .ap-v [style*="--c"], .ap-passos .app-passo { opacity: 1 !important; transform: none !important; animation: none !important; }
     .ap-v.on .apd-barras i { animation: none !important; transform: none !important; }
   }
+  /* Ajustes: diagrama, títulos no escuro, app no celular */
+  .ca-hub-no strong { white-space: nowrap; }
+  .ca-hub-cel .ca-hub-no strong { white-space: normal; }
+  @media (prefers-color-scheme: dark) {
+    .ca-cab h2, .ca-nome, .ca-fim h3 { color: #fff !important; }
+    .ca-cab p, .ca-fim p { color: #B9CCE0 !important; }
+  }
+  @media (max-width: 760px) {
+    .ca-hub-no { width: 40% !important; }
+    .ca-hub-no strong { font-size: 12px !important; }
+    .ca-hub-no span { font-size: 10.5px !important; }
+    .ca-hub-centro { width: 27% !important; }
+    .ca-hub-centro strong { font-size: 12.5px; }
+    /* App: botões compactos acima do celular, os dois sempre visíveis */
+    .ap-oficial { display: flex; flex-direction: column; }
+    .ap-lado { display: contents; }
+    .ap-dica { order: 1; text-align: center; }
+    .ap-chips { order: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
+    .ap-chips button { flex-direction: column; gap: 4px; padding: 8px 4px; text-align: center; border-radius: 12px; }
+    .ap-chips button:hover { transform: none; }
+    .ap-chips .ap-ic { width: 34px; height: 34px; }
+    .ap-chips strong { font-size: 11px; overflow: hidden; text-overflow: ellipsis; max-width: 100%; } .ap-chips small { display: none; }
+    .ap-chips button > span:last-child { min-width: 0; max-width: 100%; }
+    .ap-palco { order: 3; padding: 6px 0; }
+    .ap-palco::before { width: 200px; height: 200px; }
+    .ap-lado > .rv:last-child { order: 4; }
+    .ap-cel { width: 186px; height: 372px; }
+  }
 </style>
 </head>
 <body>
@@ -1500,7 +1528,7 @@
           '<p>O Tudo em 1 junta o que antes ficava espalhado em planilha, WhatsApp e anotação: os clientes, a análise de crédito, o atendimento e o resultado da equipe.</p>' +
           '<p>Funciona no computador e no app do celular, com o mesmo login.</p></div>' +
         '<div class="ca-hub rv" aria-hidden="true">' +
-          '<svg class="ca-hub-linhas" viewBox="0 0 300 300"><path d="M150 150L52 52M150 150L248 52M150 150L52 248M150 150L248 248"/></svg>' +
+          '<svg class="ca-hub-linhas" viewBox="0 0 300 300"><path d="M150 150L102 102M150 150L198 102M150 150L102 198M150 150L198 198"/></svg>' +
           '<div class="ca-hub-centro"><strong>Tudo em 1</strong><span>CRM</span></div>' +
           pontas.map(function (p, i) { return '<div class="ca-hub-no n' + i + '">' + svg(p[0]) + '<strong>' + p[1] + '</strong><span>' + p[2] + '</span></div>'; }).join('') +
         '</div>' +
@@ -1509,7 +1537,7 @@
       topico('02', 'Como te ajuda') +
       '<section class="ca-bloco ca-ajuda2">' +
         '<div class="ca-hub ca-hub-cel rv" aria-hidden="true">' +
-          '<svg class="ca-hub-linhas" viewBox="0 0 300 300"><path d="M150 150L52 52M150 150L248 52M150 150L52 248M150 150L248 248"/></svg>' +
+          '<svg class="ca-hub-linhas" viewBox="0 0 300 300"><path d="M150 150L102 102M150 150L198 102M150 150L102 198M150 150L198 198"/></svg>' +
           '<div class="ca-cel"><span class="ca-cel-tela"><i></i><i></i><i></i></span></div>' +
           [['mira', 'Liga para quem pode comprar', 'crédito antes do contato'], ['kanban', 'Nenhum lead esquecido', 'cada cliente na sua etapa'],
            ['agenda', 'Retorno na hora certa', 'tarefas com lembrete'], ['painel', 'Enxerga a operação', 'funil e conversão']]
@@ -1545,7 +1573,7 @@
           '<div class="pi-preco"><span class="pp-quando">A partir do 4º mês</span>' +
             '<strong><small>R$</small> 299,00<em>/mês</em></strong><span class="pp-obs">para continuar no Auto Service</span></div>' +
         '</div>' +
-        '<ul class="ca-selos"><li>Sem fidelidade</li><li>Pagamento por PIX após o termo na LP</li><li>Computador e app no celular</li></ul>' +
+        '<ul class="ca-selos"><li>Sem fidelidade</li><li>Pagamento via PIX</li><li>Computador e app no celular</li></ul>' +
       '</section>' +
 
       '<section class="ca-fim rv"><h3>Pronto para começar?</h3><p>Você faz tudo sozinho, no seu tempo. E, se travar, os vídeos estão aqui.</p>' +
@@ -1608,7 +1636,7 @@
             '<p class="pi-lead rv" style="--d:240ms">A Usadosbr conecta lojas, concessionárias, corretoras e parceiros financeiros com ferramentas simples para encontrar quem pode comprar e fechar mais negócios.</p>' +
           '</div>' +
           '<div class="ca-hub qs-hub rv" style="--d:200ms" aria-hidden="true">' +
-            '<svg class="ca-hub-linhas" viewBox="0 0 300 300"><path d="M150 150L52 52M150 150L248 52M150 150L52 248M150 150L248 248"/></svg>' +
+            '<svg class="ca-hub-linhas" viewBox="0 0 300 300"><path d="M150 150L102 102M150 150L198 102M150 150L102 198M150 150L198 198"/></svg>' +
             '<div class="ca-hub-centro qs-centro"><img src="assets/logo-usadosbr-negativo.svg" alt=""><span>conecta</span></div>' +
             [['loja', 'Lojas', 'seminovos'], ['predio', 'Concessionárias', '0km e seminovos'], ['escudo', 'Corretoras', 'EGV Auto Service'], ['banco', 'Parceiros', 'crédito e financiamento']]
               .map(function (p, i) { return '<div class="ca-hub-no n' + i + '">' + svg(p[0]) + '<strong>' + p[1] + '</strong><span>' + p[2] + '</span></div>'; }).join('') +
@@ -1871,7 +1899,13 @@
     apTimer = setInterval(function () { i = (i + 1) % AP_VISTAS.length; apMostrar(AP_VISTAS[i][0]); }, 3400);
   }
   app.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-vista]'); if (b) { apMostrar(b.getAttribute('data-vista'), true); return; }
+    var b = e.target.closest('[data-vista]');
+    if (b) {
+      apMostrar(b.getAttribute('data-vista'), true);
+      var cel = app.querySelector('.ap-cel'), r = cel && cel.getBoundingClientRect();
+      if (r && (r.top < 60 || r.bottom > window.innerHeight - 90)) cel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     var so = e.target.closest('.apg [data-so]');
     if (so) {
       var raiz = app.querySelector('.apg'), v = so.getAttribute('data-so');
