@@ -900,6 +900,58 @@
   }
   @media (max-width: 480px) { .ca-cards { grid-template-columns: 1fr; } .ca-linha-tempo { padding-left: 44px; } .ca-trilho { left: 20px; } .ca-ponto { left: -32px; } }
   @media (prefers-reduced-motion: reduce) { .rv, .ca-linha, .ca-hub *, .ca-barra-cheia { transition: none !important; } .ca-seta::after { animation: none; } }
+  /* Botão Conhecer o CRM */
+  .ca-descer { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 26px auto 0; border: 0; background: none; cursor: pointer;
+    font: 700 14px Poppins, sans-serif; color: var(--navy); }
+  .ca-descer-seta { width: 40px; height: 40px; border-radius: 50%; background: var(--verde); position: relative; box-shadow: 0 0 0 0 rgba(25,194,103,.5); animation: caPulsa 1.8s infinite; }
+  .ca-descer-seta::after { content: ""; position: absolute; left: 50%; top: 42%; width: 11px; height: 11px; border-right: 3px solid #fff; border-bottom: 3px solid #fff; transform: translate(-50%, -50%) rotate(45deg); }
+  .ca-descer:hover .ca-descer-seta { transform: translateY(3px); }
+  .ca-descer:focus-visible { outline: 3px solid var(--verde); outline-offset: 4px; border-radius: 10px; }
+  @keyframes caPulsa { 0% { box-shadow: 0 0 0 0 rgba(25,194,103,.5); } 70% { box-shadow: 0 0 0 14px rgba(25,194,103,0); } 100% { box-shadow: 0 0 0 0 rgba(25,194,103,0); } }
+  #ca-inicio { scroll-margin-top: 70px; }
+  /* Como te ajuda: celular no centro */
+  .ca-ajuda2 { display: grid; justify-items: center; gap: 10px; }
+  .ca-hub-cel { max-width: 420px; }
+  .ca-hub-cel .ca-hub-no { width: 34%; }
+  .ca-cel { position: absolute; left: 50%; top: 50%; width: 19%; aspect-ratio: 9 / 17; transform: translate(-50%, -50%) scale(.4); border-radius: 14px;
+    background: var(--navy); padding: 6px 4px; box-shadow: 0 0 0 6px rgba(25,194,103,.18), 0 0 30px rgba(25,194,103,.35); transition: transform .7s .1s cubic-bezier(.3,1.5,.5,1); }
+  .ca-hub.vivo .ca-cel { transform: translate(-50%, -50%) scale(1); }
+  .ca-cel-tela { display: grid; gap: 4px; align-content: start; height: 100%; border-radius: 9px; background: #F5F7FA; padding: 6px 5px; box-sizing: border-box; }
+  .ca-cel-tela i { display: block; height: 12px; border-radius: 4px; background: #D9E2EC; }
+  .ca-hub.vivo .ca-cel-tela i { animation: caLinha 2.4s infinite; }
+  .ca-cel-tela i:nth-child(1) { background: var(--verde); } .ca-cel-tela i:nth-child(2) { animation-delay: .3s !important; } .ca-cel-tela i:nth-child(3) { animation-delay: .6s !important; }
+  @keyframes caLinha { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .ca-lojas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font-size: 14px; color: #44576A; }
+  .ca-lojas a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 10px; background: #000; color: #fff; text-decoration: none; font: 700 13px Poppins, sans-serif; }
+  .ca-lojas a svg { width: 16px; height: 16px; fill: currentColor; stroke: none; }
+  /* Operação: esteira animada */
+  .ca-esteira { position: relative; padding: 34px 20px 28px; }
+  .ca-esteira ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; position: relative; }
+  .ca-esteira li { display: grid; justify-items: center; text-align: center; gap: 4px; opacity: 0; transform: translateY(16px) scale(.85);
+    transition: opacity .5s, transform .5s cubic-bezier(.3,1.5,.5,1); transition-delay: var(--d); }
+  .ca-esteira.vivo li { opacity: 1; transform: none; }
+  .ca-est-no { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 3px solid var(--verde); color: #0F8A47;
+    box-shadow: 0 0 0 6px rgba(25,194,103,.12); position: relative; z-index: 1; }
+  .ca-est-no svg { width: 26px; height: 26px; }
+  .ca-esteira li:last-child .ca-est-no { background: var(--verde); color: #fff; }
+  .ca-esteira strong { font: 700 14px Poppins, sans-serif; color: var(--navy); margin-top: 6px; }
+  .ca-esteira small { font-size: 12.5px; color: #5B6B7C; }
+  .ca-est-trilho { position: absolute; left: calc(20px + 100% / 12 - 40px / 12); right: calc(20px + 100% / 12 - 40px / 12); top: 63px; height: 4px; border-radius: 2px; background: #E3EAF2; }
+  .ca-est-cheio { position: absolute; inset: 0; border-radius: 2px; background: linear-gradient(90deg, var(--verde), var(--lima)); transform-origin: left; transform: scaleX(0); transition: transform 1.9s .3s ease; }
+  .ca-esteira.vivo .ca-est-cheio { transform: scaleX(1); }
+  .ca-est-pulso { position: absolute; top: 50%; left: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--lima); box-shadow: 0 0 12px var(--lima); opacity: 0; }
+  .ca-esteira.vivo .ca-est-pulso { animation: caPulso 3s 2.3s infinite linear; }
+  @keyframes caPulso { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+  @media (max-width: 760px) {
+    .ca-esteira ol { grid-template-columns: repeat(3, 1fr); row-gap: 22px; }
+    .ca-est-trilho { display: none; }
+    .ca-hub-cel .ca-hub-no strong { font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ca-esteira li, .ca-est-cheio, .ca-cel { transition: none !important; } .ca-est-pulso, .ca-descer-seta, .ca-cel-tela i { animation: none !important; } }
+  .gn-pdf { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 0 0 16px; padding: 16px 18px;
+    border-radius: 14px; background: #E3F8EC; border: 1px solid #BDEBD0; }
+  .gn-pdf strong { display: block; font: 700 15px Poppins, sans-serif; color: var(--navy); }
+  .gn-pdf span { font-size: 14px; color: #44576A; }
 </style>
 </head>
 <body>
@@ -1213,14 +1265,17 @@
       agenda: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
       mira: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
       celular: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
-      tela: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'
+      tela: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+      pessoa: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+      email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+      play: '<path d="M6 3l13 9-13 9z"/>',
+      apple: '<path d="M16 13c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.3-.1-2.6.8-3.3.8s-1.7-.8-2.8-.8C7.1 8 5.7 8.9 5 10.2c-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.2s1.5-.7 2.8-.7 1.7.7 2.8.7c1.2 0 1.9-1.1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4S16 15.5 16 13zM14 6.4c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.6.9.1 1.9-.5 2.5-1.2z"/>'
     };
     function svg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ico[k] + '</svg>'; }
     function topico(n, nome) { return '<div class="ca-topico rv"><span class="ca-n">' + n + '</span><span class="ca-linha"></span><span class="ca-nome">' + nome + '</span></div>'; }
     var pontas = [['leads', 'Leads', 'Base própria, LP e site'], ['aprov', 'Pré-aprovação', 'Crédito analisado em lote'], ['zap', 'Atendimento', 'WhatsApp, tarefas e notas'], ['painel', 'Gestão', 'Funil e conversão']];
     return '<div class="crm-apres">' +
-      '<div class="ca-cab rv"><span class="pi-tag">Apresentação do CRM</span><h2>Do primeiro lead à venda, tudo no mesmo lugar</h2>' +
-        '<p>Role a página: a apresentação vai se montando com você.</p><div class="ca-seta" aria-hidden="true"></div></div>' +
+      '<div class="ca-cab rv" id="ca-inicio"><span class="pi-tag">Apresentação do CRM</span><h2>Do primeiro lead à venda, tudo no mesmo lugar</h2></div>' +
 
       topico('01', 'O que é') +
       '<section class="ca-bloco ca-oque">' +
@@ -1235,31 +1290,26 @@
       '</section>' +
 
       topico('02', 'Como te ajuda') +
-      '<section class="ca-bloco ca-ajuda">' +
-        '<div class="ca-cards">' +
-          [['mira', 'Liga para quem pode comprar', 'A pré-aprovação mostra quem já tem crédito antes do primeiro contato. Menos ligação perdida, mais conversa que vira venda.'],
-           ['kanban', 'Nenhum lead fica esquecido', 'Cada cliente anda por etapas no painel Kanban: novo, em atendimento, negociação, vendido ou perdido.'],
-           ['agenda', 'Retorno na hora certa', 'Tarefas e compromissos ficam na agenda do CRM, com lembrete, e não no papel.'],
-           ['painel', 'Você enxerga a operação', 'O dashboard mostra atendimentos, qualificados, vendas, conversão e tempo médio de venda.']]
-          .map(function (c, i) { return '<div class="ca-card rv" style="--d:' + (i * 120) + 'ms">' + svg(c[0]) + '<h4>' + c[1] + '</h4><p>' + c[2] + '</p></div>'; }).join('') +
+      '<section class="ca-bloco ca-ajuda2">' +
+        '<div class="ca-hub ca-hub-cel rv" aria-hidden="true">' +
+          '<svg class="ca-hub-linhas" viewBox="0 0 300 300"><path d="M150 150L52 52M150 150L248 52M150 150L52 248M150 150L248 248"/></svg>' +
+          '<div class="ca-cel"><span class="ca-cel-tela"><i></i><i></i><i></i></span></div>' +
+          [['mira', 'Liga para quem pode comprar', 'crédito antes do contato'], ['kanban', 'Nenhum lead esquecido', 'cada cliente na sua etapa'],
+           ['agenda', 'Retorno na hora certa', 'tarefas com lembrete'], ['painel', 'Enxerga a operação', 'funil e conversão']]
+          .map(function (p, i) { return '<div class="ca-hub-no n' + i + '">' + svg(p[0]) + '<strong>' + p[1] + '</strong><span>' + p[2] + '</span></div>'; }).join('') +
         '</div>' +
-        '<div class="ca-telas">' +
-          [['kanban', 'Painel Kanban'], ['dashboard', 'Rotina comercial'], ['agenda', 'Agenda']]
-          .map(function (t, i) { return '<figure class="rv" style="--d:' + (i * 150) + 'ms"><img src="assets/app-crm/' + t[0] + '.jpg" alt="App do CRM: ' + t[1] + '" loading="lazy"></figure>'; }).join('') +
-        '</div>' +
+        '<div class="ca-lojas rv" style="--d:900ms"><span>No computador e no app do celular</span>' +
+          '<a href="https://play.google.com/store/apps/details?id=com.usadosbr.crmapp&amp;hl=pt_BR" target="_blank" rel="noopener">' + svg('play') + 'Google Play<span class="sr-only"> (abre em nova aba)</span></a>' +
+          '<a href="https://apps.apple.com/us/app/crm-tudoem1/id1668674518" target="_blank" rel="noopener">' + svg('apple') + 'App Store<span class="sr-only"> (abre em nova aba)</span></a></div>' +
       '</section>' +
 
       topico('03', 'A operação, do começo ao resultado') +
-      '<section class="ca-bloco ca-linha-tempo">' +
-        '<div class="ca-trilho" aria-hidden="true"><span class="ca-trilho-cheio"></span></div>' +
+      '<section class="ca-bloco ca-esteira rv">' +
+        '<div class="ca-est-trilho" aria-hidden="true"><span class="ca-est-cheio"></span><span class="ca-est-pulso"></span></div>' +
         '<ol>' +
-          [['Entrada', 'Cadastro feito pelo GN', 'Na LP de vendas, sem etapa manual. O acesso ao CRM é liberado sozinho e chega por e-mail.'],
-           ['Ferramentas', 'App e computador', 'No celular, o dia a dia do atendimento. No computador, o envio da base e a visão da equipe.'],
-           ['Crédito', 'Base analisada de uma vez', 'Toda a carteira passa pela pré-aprovação e os clientes com crédito ficam marcados para abordagem.'],
-           ['Atendimento', 'Contato pelo WhatsApp', 'Direto do card do cliente, com o histórico de conversas, tarefas e anotações.'],
-           ['Organização', 'Bases separadas por origem', 'Com as mídias, cada base tem um nome e dá para filtrar e medir qual traz mais resultado.'],
-           ['Resultado', 'Funil e conversão', 'No dashboard, cada etapa do funil, a taxa de conversão e o tempo médio até a venda.']]
-          .map(function (e) { return '<li class="rv"><span class="ca-ponto"></span><small>' + e[0] + '</small><h4>' + e[1] + '</h4><p>' + e[2] + '</p></li>'; }).join('') +
+          [['pessoa', 'Cadastro', 'GN na LP'], ['email', 'Acesso', 'chega por e-mail'], ['celular', 'App', 'e computador'],
+           ['aprov', 'Pré-aprovação', 'base inteira'], ['zap', 'WhatsApp', 'direto do card'], ['painel', 'Venda', 'no dashboard']]
+          .map(function (e, i) { return '<li style="--d:' + (300 + i * 260) + 'ms"><span class="ca-est-no">' + svg(e[0]) + '</span><strong>' + e[1] + '</strong><small>' + e[2] + '</small></li>'; }).join('') +
         '</ol>' +
       '</section>' +
 
@@ -1372,6 +1422,7 @@
           '<a class="pi-btn" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Abrir o CRM <span aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a>' +
           '<button type="button" class="pi-volta" data-aba="inicio">Ver o passo a passo em vídeo <span aria-hidden="true">&rarr;</span></button>' +
         '</div>' +
+        '<button type="button" class="ca-descer" data-descer="ca-inicio">Conhecer o CRM<span class="ca-descer-seta" aria-hidden="true"></span></button>' +
       '</div>' + apresentacaoCRM();
     }
     var cards = cardsInicio();
@@ -1427,6 +1478,8 @@
   app.addEventListener('click', function (e) {
     var aba = e.target.closest('[data-aba]');
     if (aba && app.querySelector('.inicio2')) { e.preventDefault(); trocarAba(aba.dataset.aba); return; }
+    var dsc = e.target.closest('[data-descer]');
+    if (dsc) { var alvo = document.getElementById(dsc.getAttribute('data-descer')); if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (e.target.closest('.cf-ant')) { moverCard(-1); return; }
     if (e.target.closest('.cf-prox')) { moverCard(1); return; }
     // Clicou num card do lado: ele vem para o centro (só o do centro abre a área)
@@ -1637,6 +1690,8 @@
       '</div>' +
       (apresGN.length ? '<section class="secao" aria-labelledby="sec-gn-apres" style="margin-top:32px">' +
         '<h2 class="secao-titulo" id="sec-gn-apres">Apresentação do CRM<span>use para apresentar o EGV Auto Service à corretora</span></h2>' +
+        '<div class="gn-pdf"><div><strong>Apresentação resumida para enviar ao cliente</strong><span>4 páginas em PDF: como o CRM ajuda, como funciona e o investimento.</span></div>' +
+          '<a class="btn-gn" href="assets/Apresentacao-CRM-Tudo-em-1-EGV.pdf" download>Baixar PDF</a></div>' +
         grade(apresGN) + '</section>' : '') +
       '<section class="secao" aria-labelledby="minhas-corretoras" style="margin-top:32px">' +
         '<h2 class="secao-titulo" id="minhas-corretoras">Minhas corretoras no EGV<span>atualiza em poucos minutos</span></h2>' +
