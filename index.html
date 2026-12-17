@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Materiais Usadosbr</title>
 <meta name="description" content="Vídeos tutoriais da Usadosbr.">
 <link rel="icon" href="assets/icone-192.png">
@@ -983,7 +983,7 @@
   .qs-escada { margin-top: 34px; display: grid; gap: 22px; }
   .qs-escada-tit { margin: 0; font: 800 22px Poppins, sans-serif; color: var(--navy); }
   .qs-escada-tit span { display: block; font: 600 13px "Nunito Sans", sans-serif; color: #5B6B7C; margin-top: 2px; }
-  .qs-degrau { width: 82%; margin-left: calc(var(--i) * 9%); border-radius: 20px; background: linear-gradient(135deg, var(--navy), #164C7E); color: #fff;
+  .qs-degrau { width: 84%; margin-left: calc(var(--i) * 8%); border-radius: 20px; background: linear-gradient(135deg, var(--navy), #164C7E); color: #fff;
     box-shadow: 0 14px 30px rgba(11,45,78,.18); overflow: hidden; }
   .qs-degrau.rv { opacity: 0; transform: translateY(-46px) rotate(-1.5deg); transition: opacity .6s ease, transform .8s cubic-bezier(.3,1.4,.5,1); }
   .qs-degrau.rv.vivo { opacity: 1; transform: none; }
@@ -998,7 +998,8 @@
   .qs-deg-dentro { overflow: hidden; display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: center; padding: 0 22px; }
   .qs-degrau.vivo .qs-deg-dentro { padding: 0 22px 22px; }
   .qs-deg-txt p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: #D5E2EF; }
-  .qs-deg-txt ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+  .qs-deg-txt ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 7px; }
+  .qs-deg-txt li { white-space: nowrap; }
   .qs-deg-txt li { font: 600 13.5px "Nunito Sans", sans-serif; color: #fff; opacity: 0; transform: translateX(-10px); transition: opacity .4s, transform .4s; transition-delay: calc(1s + var(--k) * 120ms); }
   .qs-deg-txt li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--verde); margin-right: 8px; }
   .qs-degrau.vivo .qs-deg-txt li { opacity: 1; transform: none; }
@@ -1033,6 +1034,57 @@
     .qs-degrau.rv, .qs-deg-corpo, .qs-deg-txt li, .qs-barras i, .qs-fluxo *, .qs-prog i { transition: none !important; animation: none !important; }
     .qs-prog i { transform: scaleX(.7); }
   }
+  .seta-ext { display: inline-block; vertical-align: -1px; margin-left: 2px; }
+  .barra-app { display: none; }
+  /* ---------- Celular: visual de app ---------- */
+  @media (max-width: 760px) {
+    body.pg-inicio { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+    body.pg-inicio .rodape { display: none; }
+    .barra-app { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 40;
+      background: rgba(11,45,78,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px; padding: 6px; box-shadow: 0 12px 30px rgba(4,20,38,.35); }
+    .barra-app > * { display: grid; justify-items: center; gap: 3px; padding: 7px 2px 6px; border: 0; background: none; border-radius: 16px; color: #A9BDD2;
+      font: 700 10.5px Poppins, sans-serif; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .barra-app svg { width: 22px; height: 22px; }
+    .barra-app [aria-current="page"] { background: var(--verde); color: #fff; }
+    .barra-app span { white-space: nowrap; }
+    .cv-pe.p-esq, .cv-pe.p-dir { opacity: .28 !important; }
+    .barra-app .ba-crm { color: var(--lima); }
+    .barra-app > *:focus-visible { outline: 2px solid var(--lima); outline-offset: 1px; }
+    /* topo e faixa compactos */
+    .topo { padding: 10px 14px; }
+    .topo .logo img, .topo a img { height: 22px; }
+    .usuario button, .usuario .btn-sair, .topo button { padding: 7px 12px; font-size: 12.5px; }
+    .inicio2 { padding-top: 12px; }
+    .boas-vindas { border-radius: 20px; padding: 18px 96px 18px 18px !important; min-height: 0 !important; margin: 0 12px; }
+    .boas-vindas .bv-texto { padding-left: 0 !important; text-align: left; }
+    .boas-vindas h1 { font-size: 24px !important; margin: 0 0 4px !important; }
+    .boas-vindas p { font-size: 13.5px !important; line-height: 1.4; margin: 0 !important; }
+    .boas-vindas .menu-ini { display: none !important; }
+    .boas-vindas img { width: 78px !important; right: 10px !important; bottom: 0 !important; top: auto !important; }
+    /* conteúdo */
+    .giro-palco { padding: 0 12px; }
+    .painel-ini { padding: 22px 18px !important; border-radius: 20px !important; margin-top: 14px; }
+    .painel-ini h2 { font-size: 22px !important; line-height: 1.25 !important; }
+    .painel-ini .pi-lead { font-size: 14.5px !important; line-height: 1.55 !important; }
+    .pi-passos { gap: 10px !important; }
+    .pi-passos li { padding: 48px 14px 14px !important; }
+    .pi-acoes { display: grid !important; grid-template-columns: 1fr; gap: 10px; }
+    .pi-acoes > * { justify-content: center; text-align: center; }
+    .crm-apres { padding: 0 2px; }
+    .ca-cab h2 { font-size: 22px !important; }
+    .ca-topico h2, .ca-topico h3 { font-size: 18px !important; }
+    .ca-bloco { padding: 18px !important; border-radius: 18px !important; }
+    .qs-hub { max-width: 260px !important; }
+    .qs-escada-tit { font-size: 19px; }
+    .qs-deg-cab { padding: 14px 16px; }
+    .qs-deg-cab h3 { font-size: 18px; }
+    .qs-degrau.vivo .qs-deg-dentro { padding: 0 16px 16px; }
+    .qs-deg-dentro { padding: 0 16px; }
+  }
+  #qs-escada { scroll-margin-top: 70px; }
+  .qs-descer { margin-top: 18px; }
+  @media (max-width: 760px) { .qs-deg-txt li { white-space: normal; } }
 </style>
 </head>
 <body>
@@ -1428,7 +1480,7 @@
       '</section>' +
 
       '<section class="ca-fim rv"><h3>Pronto para começar?</h3><p>Você faz tudo sozinho, no seu tempo. E, se travar, os vídeos estão aqui.</p>' +
-        '<div class="pi-acoes"><a class="pi-btn" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Abrir o CRM <span aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a>' +
+        '<div class="pi-acoes"><a class="pi-btn" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Abrir o CRM <svg class="seta-ext" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg><span class="sr-only"> (abre em nova aba)</span></a>' +
         '<button type="button" class="menu-app pi-app">' + svg('celular') + 'App no celular</button>' +
         '<button type="button" class="pi-volta" data-aba="inicio">Escolher a minha área <span aria-hidden="true">&rarr;</span></button></div></section>' +
     '</div>';
@@ -1493,7 +1545,8 @@
               .map(function (p, i) { return '<div class="ca-hub-no n' + i + '">' + svg(p[0]) + '<strong>' + p[1] + '</strong><span>' + p[2] + '</span></div>'; }).join('') +
           '</div>' +
         '</div>' +
-        '<div class="qs-escada">' +
+        '<button type="button" class="ca-descer qs-descer" data-descer="qs-escada">O que fazemos<span class="ca-descer-seta" aria-hidden="true"></span></button>' +
+        '<div class="qs-escada" id="qs-escada">' +
           '<p class="qs-escada-tit rv">O que fazemos <span>role para abrir cada um</span></p>' +
           degrau(0, 'tela', 'Tudo em 1', 'O CRM da Usadosbr',
             'Base de clientes, pré-aprovação, atendimento e dashboard no mesmo lugar. A loja ou a corretora sobe a planilha, o CRM analisa o crédito e mostra com quem vale falar primeiro.',
@@ -1523,7 +1576,7 @@
           '<li><strong>Atenda e acompanhe</strong><span>WhatsApp, tarefas, agenda e dashboard no mesmo lugar.</span></li>' +
         '</ol>' +
         '<div class="pi-acoes">' +
-          '<a class="pi-btn" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Abrir o CRM <span aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a>' +
+          '<a class="pi-btn" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Abrir o CRM <svg class="seta-ext" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg><span class="sr-only"> (abre em nova aba)</span></a>' +
           '<button type="button" class="pi-volta" data-aba="inicio">Ver o passo a passo em vídeo <span aria-hidden="true">&rarr;</span></button>' +
         '</div>' +
         '<button type="button" class="ca-descer" data-descer="ca-inicio">Conhecer o CRM<span class="ca-descer-seta" aria-hidden="true"></span></button>' +
@@ -1563,7 +1616,9 @@
   function trocarAba(aba) {
     if (aba === INICIO.aba) return;
     INICIO.aba = aba;
-    app.querySelectorAll('.menu-ini button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.aba === aba)); });
+    app.querySelectorAll('.menu-ini button[data-aba]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.aba === aba)); });
+    app.querySelectorAll('.barra-app [data-aba]').forEach(function (b) { b.setAttribute('aria-current', b.dataset.aba === aba ? 'page' : 'false'); });
+    if (window.innerWidth <= 760 && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
     var giro = document.getElementById('giro');
     var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (calmo) { giro.innerHTML = conteudoInicio(aba); posicionarCards(); ativarRevelar(); return; }
@@ -1724,6 +1779,22 @@
   }
   document.addEventListener('click', function (e) { if (e.target.closest('.menu-app')) abrirInstalarApp(); });
 
+  function barraApp() {
+    var i = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    var ic = {
+      inicio: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+      quem: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/>',
+      crm: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
+    };
+    return '<nav class="barra-app" aria-label="Navegação do celular">' +
+      ABAS_INICIO.map(function (a) {
+        var rot = a[0] === 'inicio' ? 'Início' : a[0] === 'crm' ? 'O CRM' : 'Sobre';
+        return '<button type="button" data-aba="' + a[0] + '" aria-current="' + (INICIO.aba === a[0] ? 'page' : 'false') + '">' + i(ic[a[0]]) + '<span>' + rot + '</span></button>';
+      }).join('') +
+      '<a class="ba-crm" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">' + i('<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 14l7-7M12 7h5v5"/>') + '<span>Acessar</span><span class="sr-only"> o CRM (abre em nova aba)</span></a>' +
+      (jaInstalado() ? '' : '<button type="button" class="menu-app ba-app">' + i('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>') + '<span>App</span></button>') +
+    '</nav>';
+  }
   function renderInicio() {
     document.title = 'Materiais Usadosbr';
     document.body.classList.add('pg-inicio');
@@ -1737,11 +1808,12 @@
             ABAS_INICIO.map(function (a) {
               return '<button type="button" role="tab" data-aba="' + a[0] + '" aria-selected="' + (INICIO.aba === a[0]) + '">' + a[1] + '</button>';
             }).join('') + '</div>' +
-            '<a class="menu-crm" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Acessar CRM <span aria-hidden="true">&#8599;</span><span class="sr-only"> (abre em nova aba)</span></a>' +
+            '<a class="menu-crm" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Acessar CRM <svg class="seta-ext" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg><span class="sr-only"> (abre em nova aba)</span></a>' +
             (jaInstalado() ? '' : '<button type="button" class="menu-app"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>App no celular</button>') +
           '</nav></div>' +
           '<img src="assets/iago.png" alt="Iago, mascote da Usadosbr"></div>' +
         '<div class="giro-palco"><div class="giro" id="giro" role="tabpanel">' + conteudoInicio(INICIO.aba) + '</div></div>' +
+        barraApp() +
       '</section>';
     posicionarCards();
     topo();
@@ -1782,7 +1854,7 @@
       '<div class="gn-passos">' +
         '<div class="gn-passo"><div class="n">1</div><div class="quem">Você</div><h2>Cadastre a corretora no EGV</h2>' +
           '<p>Na LP de vendas, escolha o produto EGV. Se ele não aparecer, atualize a página (F5).</p>' +
-          '<div class="acoes-gn"><a class="btn-gn" href="https://vendas.usadosbr.com/" target="_blank" rel="noopener">Abrir a LP de vendas &#8599;</a>' +
+          '<div class="acoes-gn"><a class="btn-gn" href="https://vendas.usadosbr.com/" target="_blank" rel="noopener">Abrir a LP de vendas <svg class="seta-ext" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg></a>' +
           (vCad ? '<a class="btn-gn sec" href="#' + esc(vCad.id) + '">Ver o vídeo</a>' : '') + '</div></div>' +
         '<div class="gn-passo"><div class="n">2</div><div class="quem">A corretora</div><h2>Aceita o termo e paga o PIX</h2>' +
           '<p>Pago o PIX, ela recebe sozinha o e-mail com o acesso ao CRM, com você em cópia.</p>' +
