@@ -1085,6 +1085,75 @@
   #qs-escada { scroll-margin-top: 70px; }
   .qs-descer { margin-top: 18px; }
   @media (max-width: 760px) { .qs-deg-txt li { white-space: normal; } }
+  /* ---------- Aba App no celular ---------- */
+  .ap-oficial { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; margin: 26px 0 10px; padding: 28px; border-radius: 22px;
+    background: radial-gradient(circle at 20% 30%, #164C7E, var(--navy) 70%); color: #fff; }
+  .ap-palco { position: relative; display: grid; place-items: center; padding: 10px 20px; }
+  .ap-palco::before { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(25,194,103,.35), transparent 70%); animation: apHalo 4s infinite ease-in-out; }
+  @keyframes apHalo { 50% { transform: scale(1.12); opacity: .7; } }
+  .ap-cel { position: relative; width: 220px; height: 440px; border-radius: 36px; background: #06182B; padding: 12px; box-shadow: 0 0 0 2px #2A4A6B, 0 30px 60px rgba(0,0,0,.45);
+    animation: apFlutua 5s infinite ease-in-out; overflow: hidden; }
+  @keyframes apFlutua { 50% { transform: translateY(-8px) rotate(-1deg); } }
+  .ap-notch { position: absolute; left: 50%; top: 18px; width: 70px; height: 18px; margin-left: -35px; border-radius: 10px; background: #06182B; z-index: 3; }
+  .ap-tela-topo { position: relative; z-index: 2; height: 54px; border-radius: 26px 26px 0 0; background: var(--navy); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 16px 9px; }
+  .ap-tela-topo b { font: 800 13px Poppins, sans-serif; color: var(--verde); }
+  .ap-tela-topo span { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.15); }
+  .ap-v { position: absolute; left: 12px; right: 12px; top: 66px; bottom: 56px; background: #F5F7FA; padding: 12px; opacity: 0; transform: translateX(30px); transition: opacity .45s, transform .45s; color: var(--navy); }
+  .ap-v.on { opacity: 1; transform: none; }
+  .ap-tit { margin: 0 0 10px; font: 800 14px Poppins, sans-serif; }
+  .ap-nav { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 44px; border-radius: 0 0 26px 26px; background: #fff; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid #E3EAF2; }
+  .ap-nav i { width: 18px; height: 18px; border-radius: 6px; background: #D9E2EC; } .ap-nav i:first-child { background: var(--verde); }
+  .ap-v [style*="--c"] { opacity: 0; transform: translateY(10px); }
+  .ap-v.on [style*="--c"] { animation: apEntra .5s forwards; animation-delay: calc(.25s + var(--c) * .22s); }
+  @keyframes apEntra { to { opacity: 1; transform: none; } }
+  .apk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .apk small { display: block; font: 700 9px Poppins, sans-serif; color: #5B6B7C; margin-bottom: 5px; }
+  .apk-card { display: grid; gap: 5px; padding: 7px 6px; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(11,45,78,.1); margin-bottom: 6px; }
+  .apk-card b { font: 700 8.5px Poppins, sans-serif; } .apk-card i { height: 5px; border-radius: 3px; background: #E3F8EC; }
+  .apk > div:last-child .apk-card { background: #E3F8EC; }
+  .apz { display: grid; gap: 7px; }
+  .apz-b { max-width: 82%; padding: 7px 9px; border-radius: 12px 12px 12px 3px; background: #fff; font-size: 10.5px; line-height: 1.35; box-shadow: 0 2px 6px rgba(11,45,78,.08); }
+  .apz-b.eu { justify-self: end; border-radius: 12px 12px 3px 12px; background: #D9F7E6; }
+  .apz-dig { display: inline-flex; gap: 4px; padding: 8px 10px; border-radius: 12px; background: #fff; width: max-content; }
+  .apz-dig i { width: 5px; height: 5px; border-radius: 50%; background: #9FB0C2; animation: apDig 1s infinite; } .apz-dig i:nth-child(2) { animation-delay: .15s; } .apz-dig i:nth-child(3) { animation-delay: .3s; }
+  @keyframes apDig { 50% { transform: translateY(-3px); background: var(--verde); } }
+  .apa { display: grid; gap: 7px; }
+  .apa div { display: grid; grid-template-columns: 34px 1fr; gap: 6px; align-items: center; }
+  .apa small { font: 700 9px Poppins, sans-serif; color: #5B6B7C; }
+  .apa span { padding: 8px; border-radius: 7px; background: #fff; border-left: 3px solid var(--verde); font-size: 10px; font-weight: 700; }
+  .apd-barras { display: grid; gap: 8px; }
+  .apd-barras i { display: block; height: 16px; border-radius: 5px; width: var(--h); background: linear-gradient(90deg, var(--verde), var(--lima)); transform-origin: left; }
+  .ap-v.on .apd-barras i { animation: apBarra .7s forwards; animation-delay: calc(.25s + var(--c) * .18s); transform: scaleX(0); opacity: 1; }
+  @keyframes apBarra { to { transform: scaleX(1); } }
+  .apd-kpi { margin-top: 16px; padding: 12px; border-radius: 10px; background: var(--navy); color: #fff; display: flex; align-items: baseline; gap: 6px; }
+  .apd-kpi b { font: 800 22px Poppins, sans-serif; color: var(--lima); } .apd-kpi small { font-size: 10px; }
+  .ap-lado { display: grid; gap: 12px; }
+  .ap-dica { margin: 0; font: 700 12px Poppins, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--lima); }
+  .ap-chips { display: grid; gap: 8px; }
+  .ap-chips button { display: flex; align-items: center; gap: 12px; text-align: left; padding: 11px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.05); color: #fff; cursor: pointer; transition: background .25s, border-color .25s, transform .25s; }
+  .ap-chips button:hover { transform: translateX(4px); }
+  .ap-chips button[aria-selected="true"] { background: rgba(25,194,103,.18); border-color: var(--verde); }
+  .ap-chips .ap-ic { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,.1); color: var(--lima); }
+  .ap-chips button[aria-selected="true"] .ap-ic { background: var(--verde); color: #fff; }
+  .ap-chips .ap-ic svg { width: 20px; height: 20px; }
+  .ap-chips strong { display: block; font: 700 15px Poppins, sans-serif; } .ap-chips small { font-size: 13px; color: #C9D8E8; }
+  .ap-chips button:focus-visible { outline: 3px solid var(--lima); outline-offset: 2px; }
+  .ap-lojas { margin-top: 4px; }
+  .ap-instala { margin-top: 30px; }
+  .ap-instala h3 { margin: 0 0 4px; font: 800 21px Poppins, sans-serif; color: var(--navy); }
+  .ap-instala > p { margin: 0 0 14px; color: #44576A; }
+  .ap-passos .app-passo { opacity: 0; transform: translateY(16px); animation: apEntra .5s forwards; }
+  .ap-passos .app-passo:nth-child(2) { animation-delay: .2s; } .ap-passos .app-passo:nth-child(3) { animation-delay: .4s; }
+  @media (max-width: 860px) {
+    .ap-oficial { grid-template-columns: 1fr; gap: 18px; padding: 20px 16px; }
+    .ap-cel { width: 200px; height: 400px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ap-cel, .ap-palco::before, .apz-dig i { animation: none !important; }
+    .ap-v [style*="--c"], .ap-passos .app-passo { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .ap-v.on .apd-barras i { animation: none !important; transform: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -1366,7 +1435,7 @@
   // Página inicial: menu (Área inicial / Quem somos / CRM) que gira no lugar, sem trocar de página,
   // e carrossel de cards com o do meio em destaque.
   var INICIO = { aba: 'inicio', sel: 1 };
-  var ABAS_INICIO = [['inicio', 'Área inicial'], ['quem', 'Quem somos'], ['crm', 'O que é o CRM']];
+  var ABAS_INICIO = [['inicio', 'Área inicial'], ['quem', 'Quem somos'], ['crm', 'O que é o CRM'], ['app', 'App no celular']];
 
   function cardsInicio() { return CARDS_INICIO.filter(function (c) { return c.id !== 'gn' || AREA_GN; }); }
 
@@ -1481,7 +1550,7 @@
 
       '<section class="ca-fim rv"><h3>Pronto para começar?</h3><p>Você faz tudo sozinho, no seu tempo. E, se travar, os vídeos estão aqui.</p>' +
         '<div class="pi-acoes"><a class="pi-btn" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Abrir o CRM <svg class="seta-ext" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg><span class="sr-only"> (abre em nova aba)</span></a>' +
-        '<button type="button" class="menu-app pi-app">' + svg('celular') + 'App no celular</button>' +
+        '<button type="button" class="menu-app pi-app" data-aba="app">' + svg('celular') + 'App no celular</button>' +
         '<button type="button" class="pi-volta" data-aba="inicio">Escolher a minha área <span aria-hidden="true">&rarr;</span></button></div></section>' +
     '</div>';
   }
@@ -1564,6 +1633,7 @@
         '<button type="button" class="pi-volta rv" style="--d:300ms" data-aba="inicio">Escolher a minha área <span aria-hidden="true">&rarr;</span></button>' +
       '</div>';
     }
+    if (aba === 'app') return conteudoApp();
     if (aba === 'crm') {
       return '<div class="painel-ini">' +
         '<span class="pi-tag">Auto service</span>' +
@@ -1621,13 +1691,14 @@
     if (window.innerWidth <= 760 && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
     var giro = document.getElementById('giro');
     var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (calmo) { giro.innerHTML = conteudoInicio(aba); posicionarCards(); ativarRevelar(); return; }
+    if (calmo) { giro.innerHTML = conteudoInicio(aba); posicionarCards(); ativarRevelar(); apIniciar(); return; }
     giro.classList.remove('gira-entra');
     giro.classList.add('gira-sai');
     setTimeout(function () {
       giro.innerHTML = conteudoInicio(aba);
       posicionarCards();
       ativarRevelar();
+      apIniciar();
       giro.classList.remove('gira-sai');
       void giro.offsetWidth;
       giro.classList.add('gira-entra');
@@ -1718,6 +1789,98 @@
       telaCel(siteNaTela(false) + folha, '2. Role e toque em "Adicionar à Tela de Início", depois em Adicionar') +
       telaInicial('3. Pronto: o app Materiais aparece na tela de início');
   }
+  function lojasApp() {
+    return '<div class="app-lojas">' +
+            '<a class="app-loja" data-loja="android" href="https://play.google.com/store/apps/details?id=com.usadosbr.crmapp&amp;hl=pt_BR" target="_blank" rel="noopener">' +
+              '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 3l10.5 9L4 21z" fill="#19C267"/><path d="M4 3l13.5 6.2-3 2.8z" fill="#2F80ED"/><path d="M4 21l13.5-6.2-3-2.8z" fill="#FFB020"/><path d="M17.5 9.2L21 11a1.1 1.1 0 0 1 0 2l-3.5 1.8-3-2.8z" fill="#E5484D"/></svg>' +
+              '<span><small>Disponível no</small>Google Play</span><span class="sr-only"> (abre em nova aba)</span></a>' +
+            '<a class="app-loja" data-loja="iphone" href="https://apps.apple.com/us/app/crm-tudoem1/id1668674518" target="_blank" rel="noopener">' +
+              '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="#fff"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>' +
+              '<span><small>Baixar na</small>App Store</span><span class="sr-only"> (abre em nova aba)</span></a>' +
+          '</div>';
+  }
+  var AP_VISTAS = [
+    ['kanban', 'Kanban', 'Cada cliente na sua etapa, do novo até a venda.'],
+    ['zap', 'WhatsApp', 'Chame o cliente direto do card, com o histórico salvo.'],
+    ['agenda', 'Agenda', 'Retornos e compromissos com lembrete no celular.'],
+    ['painel', 'Dashboard', 'O funil e a conversão da sua equipe na palma da mão.']
+  ];
+  function telaAppCel() {
+    var card = function (n, c) { return '<span class="apk-card" style="--c:' + c + '"><b>' + n + '</b><i></i></span>'; };
+    return '<div class="ap-cel" aria-hidden="true"><span class="ap-notch"></span><div class="ap-tela-topo"><b>tudoem1</b><span></span></div>' +
+      '<div class="ap-v on" data-v="kanban"><p class="ap-tit">Atendimentos</p><div class="apk">' +
+        '<div><small>Novo</small>' + card('Cliente A', 0) + card('Cliente B', 1) + '</div>' +
+        '<div><small>Atendendo</small>' + card('Cliente C', 2) + '</div>' +
+        '<div><small>Venda</small>' + card('Cliente D', 3) + '</div></div></div>' +
+      '<div class="ap-v" data-v="zap"><p class="ap-tit">Cliente A</p><div class="apz">' +
+        '<span class="apz-b eu" style="--c:0">Olá! Seu crédito foi pré-aprovado.</span>' +
+        '<span class="apz-b" style="--c:1">Que ótimo! Como faço?</span>' +
+        '<span class="apz-b eu" style="--c:2">Vou te mandar as opções agora.</span>' +
+        '<span class="apz-dig" style="--c:3"><i></i><i></i><i></i></span></div></div>' +
+      '<div class="ap-v" data-v="agenda"><p class="ap-tit">Hoje</p><div class="apa">' +
+        ['09:00', '10:30', '14:00', '16:30'].map(function (h, i) { return '<div style="--c:' + i + '"><small>' + h + '</small><span>' + ['Ligar para Cliente A', 'Enviar proposta', 'Visita à loja', 'Retorno Cliente C'][i] + '</span></div>'; }).join('') +
+      '</div></div>' +
+      '<div class="ap-v" data-v="painel"><p class="ap-tit">Dashboard</p><div class="apd">' +
+        '<div class="apd-barras">' + [100, 70, 50, 42].map(function (h, i) { return '<i style="--h:' + h + '%;--c:' + i + '"></i>'; }).join('') + '</div>' +
+        '<div class="apd-kpi"><b>26%</b><small>conversão</small></div></div></div>' +
+      '<div class="ap-nav"><i></i><i></i><i></i><i></i></div>' +
+    '</div>';
+  }
+  function conteudoApp() {
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    return '<div class="painel-ini apg">' +
+      '<span class="pi-tag rv">App no celular</span>' +
+      '<h2 class="rv" style="--d:100ms">O CRM no bolso e os Materiais na tela inicial</h2>' +
+      '<p class="pi-lead rv" style="--d:200ms">Atenda os seus clientes de qualquer lugar com o app oficial do CRM Tudo em 1, com o mesmo e-mail e senha do computador.</p>' +
+      '<section class="ap-oficial">' +
+        '<div class="ap-palco rv" style="--d:250ms">' + telaAppCel() + '</div>' +
+        '<div class="ap-lado">' +
+          '<p class="ap-dica rv" style="--d:300ms">Toque para ver cada tela</p>' +
+          '<div class="ap-chips" role="tablist" aria-label="Telas do app">' +
+            AP_VISTAS.map(function (v, i) { return '<button type="button" role="tab" class="rv" style="--d:' + (350 + i * 90) + 'ms" data-vista="' + v[0] + '" aria-selected="' + (i === 0) + '"><span class="ap-ic">' + svg(v[0] === 'painel' ? 'painel' : v[0]) + '</span><span><strong>' + v[1] + '</strong><small>' + v[2] + '</small></span></button>'; }).join('') +
+          '</div>' +
+          '<div class="rv" style="--d:700ms">' + lojasApp().replace('app-lojas', 'app-lojas ap-lojas') + '</div>' +
+        '</div>' +
+      '</section>' +
+      '<section class="ap-instala">' +
+        '<h3 class="rv">Materiais na tela inicial</h3>' +
+        '<p class="rv" style="--d:100ms">Deixe este site com o ícone da Usadosbr no celular. Ele abre em tela cheia, como um aplicativo.</p>' +
+        (instalarPrompt ? '<button type="button" class="app-instalar rv">Instalar agora</button>' : '') +
+        '<div class="app-abas rv" role="tablist" style="--d:150ms">' +
+          '<button type="button" role="tab" data-so="android" aria-selected="' + !ios + '">Android (Chrome)</button>' +
+          '<button type="button" role="tab" data-so="iphone" aria-selected="' + ios + '">iPhone (Safari)</button></div>' +
+        '<div class="app-passos ap-passos" data-painel="android"' + (ios ? ' hidden' : '') + '>' + passosAndroid() + '</div>' +
+        '<div class="app-passos ap-passos" data-painel="iphone"' + (ios ? '' : ' hidden') + '>' + passosIphone() + '</div>' +
+        '<p class="app-obs">Abriu pelo WhatsApp ou outro app? Toque nos três pontinhos e escolha "Abrir no Chrome" ou "Abrir no Safari" antes de seguir os passos.</p>' +
+      '</section>' +
+      '<button type="button" class="pi-volta" data-aba="inicio">Escolher a minha área <span aria-hidden="true">&rarr;</span></button>' +
+    '</div>';
+  }
+  var apTimer = null;
+  function apMostrar(v, manual) {
+    var raiz = app.querySelector('.apg'); if (!raiz) { clearInterval(apTimer); apTimer = null; return; }
+    raiz.querySelectorAll('.ap-v').forEach(function (e) { e.classList.toggle('on', e.getAttribute('data-v') === v); });
+    raiz.querySelectorAll('[data-vista]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-vista') === v)); });
+    if (manual) { clearInterval(apTimer); apTimer = null; }
+  }
+  function apIniciar() {
+    clearInterval(apTimer); apTimer = null;
+    if (!app.querySelector('.apg')) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var i = 0;
+    apTimer = setInterval(function () { i = (i + 1) % AP_VISTAS.length; apMostrar(AP_VISTAS[i][0]); }, 3400);
+  }
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-vista]'); if (b) { apMostrar(b.getAttribute('data-vista'), true); return; }
+    var so = e.target.closest('.apg [data-so]');
+    if (so) {
+      var raiz = app.querySelector('.apg'), v = so.getAttribute('data-so');
+      raiz.querySelectorAll('[data-so]').forEach(function (x) { x.setAttribute('aria-selected', String(x === so)); });
+      raiz.querySelectorAll('[data-painel]').forEach(function (p) { p.hidden = p.getAttribute('data-painel') !== v; });
+      return;
+    }
+    if (e.target.closest('.apg .app-instalar') && instalarPrompt) { instalarPrompt.prompt(); instalarPrompt.userChoice.then(function () { instalarPrompt = null; }); }
+  });
   function abrirInstalarApp() {
     var d = document.getElementById('dlg-app');
     if (!d) {
@@ -1746,14 +1909,7 @@
         '<section class="app-oficial" aria-labelledby="app-of-tit">' +
           '<div class="app-of-cab"><img src="assets/app-crm/icone.png" alt="" width="56" height="56"><h3 id="app-of-tit">App oficial do CRM Tudo em 1</h3></div>' +
           '<p>Para atender os seus clientes pelo celular, baixe o app do CRM na loja do seu aparelho e entre com o mesmo e-mail e senha do CRM.</p>' +
-          '<div class="app-lojas">' +
-            '<a class="app-loja" data-loja="android" href="https://play.google.com/store/apps/details?id=com.usadosbr.crmapp&amp;hl=pt_BR" target="_blank" rel="noopener">' +
-              '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 3l10.5 9L4 21z" fill="#19C267"/><path d="M4 3l13.5 6.2-3 2.8z" fill="#2F80ED"/><path d="M4 21l13.5-6.2-3-2.8z" fill="#FFB020"/><path d="M17.5 9.2L21 11a1.1 1.1 0 0 1 0 2l-3.5 1.8-3-2.8z" fill="#E5484D"/></svg>' +
-              '<span><small>Disponível no</small>Google Play</span><span class="sr-only"> (abre em nova aba)</span></a>' +
-            '<a class="app-loja" data-loja="iphone" href="https://apps.apple.com/us/app/crm-tudoem1/id1668674518" target="_blank" rel="noopener">' +
-              '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="#fff"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>' +
-              '<span><small>Baixar na</small>App Store</span><span class="sr-only"> (abre em nova aba)</span></a>' +
-          '</div>' +
+          lojasApp() +
           '<div class="app-telas">' +
             '<figure><img src="assets/app-crm/kanban.jpg" alt="Tela do app: painel Kanban para gerenciar os leads" loading="lazy"></figure>' +
             '<figure><img src="assets/app-crm/dashboard.jpg" alt="Tela do app: rotina comercial, da prospecção ao fechamento" loading="lazy"></figure>' +
@@ -1777,22 +1933,22 @@
     d.querySelectorAll('[data-painel]').forEach(function (p) { p.hidden = p.getAttribute('data-painel') !== so; });
     d.querySelectorAll('[data-loja]').forEach(function (a) { a.classList.toggle('sua', a.getAttribute('data-loja') === so); });
   }
-  document.addEventListener('click', function (e) { if (e.target.closest('.menu-app')) abrirInstalarApp(); });
+
 
   function barraApp() {
     var i = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
     var ic = {
       inicio: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
       quem: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/>',
-      crm: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
+      crm: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+      app: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'
     };
     return '<nav class="barra-app" aria-label="Navegação do celular">' +
       ABAS_INICIO.map(function (a) {
-        var rot = a[0] === 'inicio' ? 'Início' : a[0] === 'crm' ? 'O CRM' : 'Sobre';
+        var rot = { inicio: 'Início', quem: 'Sobre', crm: 'O CRM', app: 'App' }[a[0]];
         return '<button type="button" data-aba="' + a[0] + '" aria-current="' + (INICIO.aba === a[0] ? 'page' : 'false') + '">' + i(ic[a[0]]) + '<span>' + rot + '</span></button>';
       }).join('') +
       '<a class="ba-crm" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">' + i('<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 14l7-7M12 7h5v5"/>') + '<span>Acessar</span><span class="sr-only"> o CRM (abre em nova aba)</span></a>' +
-      (jaInstalado() ? '' : '<button type="button" class="menu-app ba-app">' + i('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>') + '<span>App</span></button>') +
     '</nav>';
   }
   function renderInicio() {
@@ -1809,13 +1965,14 @@
               return '<button type="button" role="tab" data-aba="' + a[0] + '" aria-selected="' + (INICIO.aba === a[0]) + '">' + a[1] + '</button>';
             }).join('') + '</div>' +
             '<a class="menu-crm" href="https://crm.tudoem1.app/" target="_blank" rel="noopener">Acessar CRM <svg class="seta-ext" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg><span class="sr-only"> (abre em nova aba)</span></a>' +
-            (jaInstalado() ? '' : '<button type="button" class="menu-app"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>App no celular</button>') +
           '</nav></div>' +
           '<img src="assets/iago.png" alt="Iago, mascote da Usadosbr"></div>' +
         '<div class="giro-palco"><div class="giro" id="giro" role="tabpanel">' + conteudoInicio(INICIO.aba) + '</div></div>' +
         barraApp() +
       '</section>';
     posicionarCards();
+    ativarRevelar();
+    apIniciar();
     topo();
   }
 
